@@ -1,11 +1,11 @@
-# DESIGN.md — JAPT. Personal Brand & Multiplatform UI System
+# DESIGN.md — JAPT. Personal Brand & Multiplatform UI System (`v1.1.0`)
 
 > **Identidad:** Ingeniería industrial suiza minimalista para Jorge Pulido (`japt.dev` / `@pulido.dev`).
 > **Principio rector:** Rigor arquitectónico, alto contraste monocromático, retículas modulares limpias (`1px`/`1dp`) y uso quirúrgico del rojo carmesí (`#DC2626`, 5–10 % máximo).
 
 ---
 
-## 1. Tokens de Color
+## 1. Tokens de Color y Contraste WCAG AA
 
 ### Modo Oscuro (Principal — Web, Android & Wear OS)
 
@@ -20,40 +20,77 @@
 | `--text-primary` | `#F4F4F5` | Títulos, texto principal, trazos del isotipo, botón primario |
 | `--text-secondary` | `#A1A1AA` | Metadatos, etiquetas técnicas, descripciones |
 | `--text-muted` | `#71717A` | Footers y etiquetas auxiliares (contraste WCAG AA) |
-| `--accent-crimson` | `#DC2626` | Núcleo del isotipo `◆`, punto `JAPT.`, prefijos `//`, estado grabando/detener, indicador de pestaña activa, pico máximo heatmap |
+| `--accent-crimson` | `#DC2626` | Acento gráfico: rombo `◆`, punto `JAPT.`, prefijos `//`, bordes activos, fondo REC/destructivo, nivel 4 heatmap |
+| `--japt-color-danger-text` | `#EF4444` | Texto pequeño de error/alerta sobre `#0C0C0E` / `#141417` (~5.4:1 WCAG AA) |
 
 ### Modo Claro (Docs, PDFs & Apps Light Mode)
 
 | Token | Hex | Uso |
 | :--- | :--- | :--- |
-| `--bg-light-canvas` | `#F4F4F5` | Fondo base (`#F8F8FA` opcional en presentaciones) |
-| `--bg-light-surface` | `#FFFFFF` | Tarjetas, paneles y widgets |
-| `--bg-light-surface-2` | `#E4E4E7` | Inputs secundarios y cajas de métricas |
-| `--border-light` | `#D4D4D8` | Líneas divisorias (`1px` / `1dp solid`) |
-| `--text-light-primary` | `#0C0C0E` | Títulos, texto principal, trazos del isotipo, botón primario |
-| `--text-light-secondary` | `#52525B` | Texto secundario y metadatos |
+| `--bg-canvas` | `#F4F4F5` | Fondo base (`--bg-canvas-alt: #F8F8FA` opcional en presentaciones) |
+| `--bg-surface-1` | `#FFFFFF` | Tarjetas, paneles y widgets |
+| `--bg-surface-2` | `#E4E4E7` | Inputs secundarios y cajas de métricas |
+| `--border-grid` | `#D4D4D8` | Líneas divisorias (`1px` / `1dp solid`) |
+| `--text-primary` | `#0C0C0E` | Títulos, texto principal, trazos del isotipo, botón primario |
+| `--text-secondary` | `#52525B` | Texto secundario y metadatos |
+| `--japt-color-danger-text` | `#B91C1C` | Texto pequeño de error/alerta sobre `#F4F4F5` / `#FFFFFF` (~6.0:1 WCAG AA) |
+
+### Pares de Contraste Permitidos (WCAG AA)
+
+| Par | Ratio aprox. | Estado |
+| :--- | :--- | :--- |
+| `#F4F4F5` sobre `#0C0C0E` | `18.1:1` | AAA — Texto principal dark |
+| `#A1A1AA` sobre `#0C0C0E` | `7.5:1` | AAA — Metadatos y texto secundario |
+| `#EF4444` sobre `#0C0C0E` | `5.4:1` | AA — Texto pequeño de error/alerta (dark) |
+| `#B91C1C` sobre `#F4F4F5` | `6.0:1` | AA — Texto pequeño de error/alerta (light) |
+| `#DC2626` sobre `#0C0C0E` | `4.31:1` | **Solo gráficos**, bordes, rombo `◆`, prefijos `//` o texto grande (`≥ 18px` / `14px bold`) |
 
 > **Regla Android / Wear OS:** desactivar el tintado dinámico de Material You (`system_accent1_*`) en apps y widgets para preservar la identidad monocromática + carmesí quirúrgico.
 
 ---
 
-## 2. Tipografía y Numeración Técnica
+## 2. Estados Semánticos, Espaciado y Capas
 
-| Rol | Familia | Peso | Uso |
-| :--- | :--- | :--- | :--- |
-| **Headings & Wordmark** | `Space Grotesk` | `700` | Títulos, wordmarks (`JAPT.`, `MOEBIUS MIND`), botones primarios, contadores hero |
-| **Body** | `Inter` / Sans-serif | `400` / `500` | Párrafos, cuerpo de lectura, formularios |
-| **Technical / Metadata** | `JetBrains Mono` | `500` | Prefijos numerados (`01 // CONSTANCIA`), estados (`LIVE`), pestañas, rutas, código, `BY JAPT.DEV` |
+### Estrategia Semántica Monocromática
+Para preservar el 90–95 % monocromático y evitar verdes/amarillos/azules arbitrarios, los estados informativos usan **prefijos técnicos**:
+- **Success:** `OK //` (`#F4F4F5` dark / `#0C0C0E` light)
+- **Warning:** `WARN //` (`#F4F4F5` dark / `#0C0C0E` light)
+- **Info:** `INFO //` (`#A1A1AA` dark / `#52525B` light)
+- **Danger:** borde/acento `#DC2626` + texto de validación `--japt-color-danger-text` (`#EF4444` dark / `#B91C1C` light).
+- **Disabled:** `opacity: 0.4`, `fg: #52525B`, `bg: #141417`, `border: #27272A`.
+- **Skeleton:** `base: #141417`, `highlight: #1C1C20` (light: `#E4E4E7` / `#F4F4F5`).
 
-- **Jerarquía numerada:** prefijar bloques principales con `01 // TÍTULO` (`11–11.5sp`, `letter-spacing: 0.08em`, `#A1A1AA` con `//` en `#DC2626`).
+### Escala de Espaciado (`space`, base `4px` / `4dp`)
+`0` (`0px`), `1` (`4px`), `2` (`8px`), `3` (`12px`), `4` (`16px`), `5` (`20px`), `6` (`24px`), `8` (`32px`), `10` (`40px`), `12` (`48px`), `16` (`64px`), `20` (`80px`), `24` (`96px`).
+
+### Capas (`zIndex`)
+`base: 0` · `sticky: 100` · `dropdown: 200` · `overlay: 300` · `modal: 400` · `toast: 500`.
+
+---
+
+## 3. Tipografía y Numeración Técnica
+
+| Token | Familia | Peso | Web / Android | Line Height | Tracking | Uso |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `display` | `Space Grotesk` | `700` | `3rem` / `48sp` | `1.05` | `-0.03em` | Hero, contadores principales |
+| `h1` | `Space Grotesk` | `700` | `2rem` / `32sp` | `1.15` | `-0.02em` | Títulos de sección |
+| `h2` | `Space Grotesk` | `700` | `1.375rem` / `22sp` | `1.25` | `-0.015em` | Subtítulos, encabezados de tarjeta |
+| `h3` | `Space Grotesk` | `700` | `1.0625rem` / `17sp` | `1.3` | `-0.01em` | Bloques internos |
+| `body` | `Inter` | `400` | `0.9375rem` / `15sp` | `1.6` | `0em` | Lectura principal |
+| `body-sm` | `Inter` | `400/500` | `0.8125rem` / `13sp` | `1.5` | `0em` | Descripciones secundarias, ayuda |
+| `mono-label` | `JetBrains Mono` | `500` | `0.75rem` / `12sp` | `1.2` | `0.08em` | Prefijos `01 //`, badges, metadatos |
+| `mono-metric` | `JetBrains Mono` | `500` | `1.5rem` / `24sp` | `1.1` | `0.02em` | Relojes, rachas, timers (`tnum`) |
+
+- **Jerarquía numerada:** prefijar bloques principales con `01 // TÍTULO` (`letter-spacing: 0.08em`, `#A1A1AA` con `//` en `#DC2626`).
 - **Números tabulares (`tnum`):** obligatorio en contadores de racha, relojes, temporizadores de grabación, calendarios y métricas para evitar saltos horizontales.
 
 ---
 
-## 3. Geometría y Reglas de Interfaz
+## 4. Geometría, Foco y Reglas de Interfaz
 
 - **Botones primarios:** contraste monocromático (`#F4F4F5` con texto `#0C0C0E` en dark; `#0C0C0E` con texto `#F4F4F5` en light). **Nunca** usar `#DC2626` para botones primarios normales; reservarlo para detener grabación, alertas o acciones destructivas.
 - **Radios mecánicos:** `0–2px` en web (máximo `4px` en controles); `4dp` en tarjetas, botones, inputs y widgets Android/Wear OS; `2–3dp` en celdas de heatmap y badges; `1dp` en divisores e indicadores cuadrados. **Cero botones píldora (`28dp`/`9999px`) ni squircles.**
+- **Foco por teclado (`:focus-visible`):** `outline: var(--japt-focus-width) solid var(--japt-focus-color); outline-offset: var(--japt-focus-offset);` (`2px`, offset `2px`, `#F4F4F5` en dark y `#0C0C0E` en light). Obligatorio en botones, links, tabs, swatches, celdas del heatmap, inputs y controles de cierre.
 - **Arquitectura de marca en productos:** cada aplicación hereda el chasis base y firma con:
   - Prefijo de suite: `JAPT. // [APP]` (ej. `JAPT. // 01`), o
   - Marca de producto propia + autoría discreta: `[PRODUCTO]` (`Space Grotesk Bold`) + `BY JAPT.DEV` (`JetBrains Mono`, `.` en `#DC2626`).
@@ -61,7 +98,7 @@
 
 ---
 
-## 4. Iconografía y Sistemas de Marca
+## 5. Iconografía, Favicons y Familia de Isotipos
 
 ### Isotipo Oficial (`01 // JP Eje Compartido`)
 Ver [`assets/svg/jp-eje-compartido.svg`](assets/svg/jp-eje-compartido.svg). Trazos `#F4F4F5` (`#0C0C0E` en light), `stroke-width="9"`, `stroke-linecap="butt"`, `stroke-linejoin="miter"`, con rombo central `#DC2626`.
@@ -72,22 +109,31 @@ Todo producto propio con identidad independiente debe construirse con las mismas
 - **FrameDate:** [`assets/svg/framedate-viewfinder.svg`](assets/svg/framedate-viewfinder.svg) y vectores Android en [`assets/android/framedate/`](assets/android/framedate/)
 - **japt-watch (Wear OS):** variantes AMOLED/AOD y set de 8 iconos de clima geométricos en [`assets/svg/watch/`](assets/svg/watch/)
 
+### Favicons & App Icons
+- **Web Favicons:** isotipo standalone (sin wordmark) a `16×16`, `32×32` y `48×48` en variantes Dark (`#0C0C0E` / `#000000`) y Light (`#F4F4F5` / `#FFFFFF`).
+- **Android Adaptive Icon:** lienzo `108×108 dp` con zona segura circular de **`66 dp`** centrada.
+- **Wear OS:** máscara circular sobre fondo True AMOLED `#000000` respetando margen perimetral de seguridad.
+
 ### Iconografía Interna (`24×24 dp`)
 - Trazo uniforme de **`2dp`**, `strokeLineCap="butt"` y `strokeLineJoin="miter"` (cero puntas redondeadas).
 - Indicadores de estado en widgets/barras: **rombos o cuadrados geométricos**, nunca emojis ni iconos orgánicos redondeados.
 
 ---
 
-## 5. Movimiento y Estados de IA
+## 6. Movimiento, Duraciones y Reduced Motion
 
-- **Curva única:** `cubic-bezier(0.22, 1, 0.36, 1)` (mecánica, cero rebote elástico).
-- **Firma de entrada:** `01 // SPINE` (0–550ms) → `02 // J + P` (520–1100ms) → `03 // AI CORE` (1100–1650ms).
-- **Hover / Reloj:** estructura fija; únicamente el rombo carmesí gira `90°` de forma mecánica.
+- **Curva única:** `cubic-bezier(0.22, 1, 0.36, 1)` (mecánica, cero rebote elástico ni sobreimpulso `scale(1.06)`).
+- **Duraciones (`motion.duration`):** `instant: 100ms` (hover bordes/links) · `fast: 150ms` (botones/tabs/tooltips) · `normal: 250ms` (modales/paneles/rotación `90°`) · `slow: 400ms` (cambios de tema/vista) · `signature: 1650ms` (entrada de 3 fases).
+- **Firma de entrada:** `01 // SPINE` (`0–550ms`) → `02 // J + P` (`520–1100ms`) → `03 // AI CORE` (`1100–1650ms`, escala estrictamente monotónica `scale(0.45) → scale(1)`).
+- **Hover / Reloj:** estructura fija; únicamente el rombo carmesí gira `90°` de forma mecánica (`250ms`).
 - **AI Thinking / Inferencia:** estructura del isotipo inmóvil; únicamente el rombo central `#DC2626` ejecuta un pulso rítmico contenido.
+- **Reduced Motion (Accesibilidad):**
+  - **Web:** bajo `@media (prefers-reduced-motion: reduce)`, renderizar `.jp-spine`, `.jp-j`, `.jp-p` y `.jp-core` en estado final (`animation: none; opacity: 1; stroke-dashoffset: 0; transform: scale(1)`) y desactivar transiciones/pulsos repetitivos.
+  - **Android / Wear OS:** respetar `Settings.Global.ANIMATOR_DURATION_SCALE == 0f` y sustituir el pulso de *AI Thinking* por un indicador estático con etiqueta técnica (`PROC //`).
 
 ---
 
-## 6. Escala de Heatmap (5 Niveles)
+## 7. Escala de Heatmap (5 Niveles)
 
 | Nivel | Dark | Light | Significado |
 | :--- | :--- | :--- | :--- |
@@ -99,10 +145,10 @@ Todo producto propio con identidad independiente debe construirse con las mismas
 
 ---
 
-## 7. Prohibiciones (Don'ts)
+## 8. Prohibiciones (Don'ts)
 
 - No usar brillos neón (glows), blobs de color, degradados llamativos, biseles 3D ni estética liquid glass.
-- No saturar pantallas con fondos rojos (`#DC2626` máximo 5–10 %).
+- No saturar pantallas con fondos rojos (`#DC2626` máximo 5–10 %) ni usar `#DC2626` para texto pequeño sobre fondos oscuros (usar `--japt-color-danger-text`).
 - No usar clichés de código (`< />`) ni estrellas curvas genéricas de IA (`✦`) en lugar del rombo central `◆`.
 - No usar emojis ni iconos redondeados en barras, botones o widgets.
-- No usar animaciones con rebote elástico (`spring`, `bounce`, `OvershootInterpolator`).
+- No usar animaciones con rebote elástico (`spring`, `bounce`, `OvershootInterpolator`, `scale(1.06)`).

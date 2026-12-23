@@ -10,17 +10,17 @@
     { token: "--border-grid", hex: "#27272A", use: "Retículas suizas 1px / 1dp" },
     { token: "--text-primary", hex: "#F4F4F5", use: "Títulos, isotipo, botón primario" },
     { token: "--text-secondary", hex: "#A1A1AA", use: "Metadatos y etiquetas técnicas" },
-    { token: "--text-muted", hex: "#71717A", use: "Footers y etiquetas WCAG AA" },
-    { token: "--accent-crimson", hex: "#DC2626", use: "Rombo ◆, punto, //, REC, pico 4" }
+    { token: "--accent-crimson", hex: "#DC2626", use: "Gráficos: rombo ◆, //, REC, pico 4" },
+    { token: "--japt-color-danger-text", hex: "#EF4444", use: "Texto pequeño de error (~5.4:1 AA)" }
   ];
 
   const LIGHT_SWATCHES = [
-    { token: "--bg-light-canvas", hex: "#F4F4F5", use: "Fondo base modo claro" },
-    { token: "--bg-light-surface", hex: "#FFFFFF", use: "Tarjetas, paneles y widgets" },
-    { token: "--bg-light-surface-2", hex: "#E4E4E7", use: "Inputs secundarios y métricas" },
-    { token: "--border-light", hex: "#D4D4D8", use: "Líneas divisorias 1px / 1dp" },
-    { token: "--text-light-primary", hex: "#0C0C0E", use: "Títulos, isotipo, botón primario" },
-    { token: "--text-light-secondary", hex: "#52525B", use: "Texto secundario y metadatos" }
+    { token: "--bg-canvas", hex: "#F4F4F5", use: "Fondo base modo claro" },
+    { token: "--bg-canvas-alt", hex: "#F8F8FA", use: "Fondo alternativo presentaciones" },
+    { token: "--bg-surface-1", hex: "#FFFFFF", use: "Tarjetas, paneles y widgets" },
+    { token: "--bg-surface-2", hex: "#E4E4E7", use: "Inputs secundarios y métricas" },
+    { token: "--border-grid", hex: "#D4D4D8", use: "Líneas divisorias 1px / 1dp" },
+    { token: "--japt-color-danger-text", hex: "#B91C1C", use: "Texto pequeño de error (~6.0:1 AA)" }
   ];
 
   /* Iconos reales de assets/android/icons/ (24x24, 2dp butt/miter) */
@@ -104,10 +104,22 @@
   ];
 
   const FILES = {
+    agents: {
+      filename: "AGENTS.md",
+      mime: "text/markdown",
+      content: `## Design System (JAPT. Standard)
+- Source of truth: \`DESIGN.md\` and \`tokens/tokens.json\` from \`japt-dev/design-system\` (v1.1.0).
+- Strictly monochrome surfaces (\`#0C0C0E\` / \`#141417\` / \`#1C1C20\`; \`#000000\` on Wear OS) with \`1px\`/\`1dp\` \`#27272A\` borders and \`0–4px\` radii.
+- Crimson \`#DC2626\` is limited to 5–10% (diamond core, \`JAPT.\` period, \`//\` prefixes, recording/destructive states, heatmap peak). Use \`#EF4444\` (dark) / \`#B91C1C\` (light) for small error text.
+- Fonts: Space Grotesk (700), Inter (400/500), JetBrains Mono (500, \`tnum\` mandatory on metrics/timers).
+- Motion: \`cubic-bezier(0.22, 1, 0.36, 1)\` only; zero spring/bounce; honor \`prefers-reduced-motion\`.
+- No glows, gradients, liquid glass, pill buttons (\`9999px\`), emojis, \`< />\` clichés, or AI sparkles (\`✦\`).`
+    },
     css: {
       filename: "tokens.css",
+      url: "./tokens/tokens.css",
       mime: "text/css",
-      content: `/* JAPT. Personal Brand & UI System — CSS Tokens */
+      content: `/* JAPT. Personal Brand & UI System — CSS Tokens (v1.1.0) */
 :root {
   --bg-amoled: #000000;
   --bg-canvas: #0C0C0E;
@@ -118,134 +130,28 @@
   --text-secondary: #A1A1AA;
   --text-muted: #71717A;
   --accent-crimson: #DC2626;
-  --btn-primary-bg: #F4F4F5;
-  --btn-primary-fg: #0C0C0E;
-
-  --font-heading: "Space Grotesk", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-
-  --radius-sm: 2px;
-  --radius-md: 4px;
+  --japt-color-danger-text: #EF4444;
+  --japt-focus-width: 2px;
+  --japt-focus-offset: 2px;
+  --japt-focus-color: #F4F4F5;
   --ease-mechanical: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-[data-theme="light"] {
-  --bg-canvas: #F4F4F5;
-  --bg-surface-1: #FFFFFF;
-  --bg-surface-2: #E4E4E7;
-  --border-grid: #D4D4D8;
-  --text-primary: #0C0C0E;
-  --text-secondary: #52525B;
-  --text-muted: #71717A;
-  --btn-primary-bg: #0C0C0E;
-  --btn-primary-fg: #F4F4F5;
 }`
     },
     json: {
       filename: "tokens.json",
+      url: "./tokens/tokens.json",
       mime: "application/json",
       content: `{
   "$schema": "https://tr.designtokens.org/format/",
   "brand": "JAPT.",
-  "version": "1.0.0",
-  "color": {
-    "dark": {
-      "amoled": "#000000",
-      "canvas": "#0C0C0E",
-      "surface1": "#141417",
-      "surface2": "#1C1C20",
-      "lockstar": "#EB0C0C0E",
-      "borderGrid": "#27272A",
-      "textPrimary": "#F4F4F5",
-      "textSecondary": "#A1A1AA",
-      "textMuted": "#71717A",
-      "buttonPrimaryBg": "#F4F4F5",
-      "buttonPrimaryFg": "#0C0C0E"
-    },
-    "light": {
-      "canvas": "#F4F4F5",
-      "surface1": "#FFFFFF",
-      "surface2": "#E4E4E7",
-      "borderGrid": "#D4D4D8",
-      "textPrimary": "#0C0C0E",
-      "textSecondary": "#52525B",
-      "textMuted": "#71717A",
-      "buttonPrimaryBg": "#0C0C0E",
-      "buttonPrimaryFg": "#F4F4F5"
-    },
-    "accent": {
-      "crimson": "#DC2626",
-      "warning": "#D97706",
-      "successDark": "#4ADE80",
-      "successLight": "#15803D"
-    },
-    "heatmapDark": ["#1C1C20", "#3F3F46", "#71717A", "#F4F4F5", "#DC2626"]
-  },
-  "typography": {
-    "heading": { "family": "Space Grotesk", "weight": 700 },
-    "body": { "family": "Inter", "weights": [400, 500] },
-    "mono": { "family": "JetBrains Mono", "weight": 500, "features": ["tnum"] }
-  },
-  "geometry": {
-    "borderWidth": "1px",
-    "radiusWeb": "0px..4px",
-    "radiusMobile": "4dp",
-    "radiusHeatmapCell": "2dp",
-    "iconStroke": "2dp",
-    "iconCap": "butt",
-    "iconJoin": "miter"
-  },
-  "motion": {
-    "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
-    "bounceAllowed": false
-  }
+  "version": "1.1.0"
 }`
     },
     design: {
       filename: "DESIGN.md",
+      url: "./DESIGN.md",
       mime: "text/markdown",
-      content: `# DESIGN.md — JAPT. Personal Brand & Multiplatform UI System
-
-> Identidad: Ingeniería industrial suiza minimalista para Jorge Pulido (japt.dev / @pulido.dev).
-> Principio rector: Rigor arquitectónico, alto contraste monocromático, retículas modulares limpias (1px/1dp) y uso quirúrgico del rojo carmesí (#DC2626, 5–10% máximo).
-
-## 1. Tokens de Color
-- Dark (Principal): AMOLED #000000 | Canvas #0C0C0E | Surface 1 #141417 | Surface 2 #1C1C20 | Border #27272A | Text #F4F4F5 / #A1A1AA / #71717A | Crimson #DC2626
-- Light (Docs/Apps): Canvas #F4F4F5 | Surface #FFFFFF | Surface 2 #E4E4E7 | Border #D4D4D8 | Text #0C0C0E / #52525B
-- Regla Android / Wear OS: desactivar tintado dinámico de Material You (system_accent1_*).
-
-## 2. Tipografía y Numeración Técnica
-- Headings & Wordmark: Space Grotesk 700
-- Body: Inter 400/500
-- Technical / Metadata: JetBrains Mono 500 (prefijos 01 // TÍTULO, tnum obligatorio)
-
-## 3. Geometría y Reglas de Interfaz
-- Botones primarios monocromáticos (#F4F4F5 sobre #0C0C0E en dark; invertido en light). Nunca #DC2626 en botones primarios normales.
-- Radios mecánicos: 0–4px web, 4dp controles/widgets Android/Wear OS, 2–3dp heatmap/badges. Cero píldoras ni squircles.
-- Arquitectura de marca: JAPT. // [APP] o [PRODUCTO] + BY JAPT.DEV.
-
-## 4. Iconografía y Familia de Isotipos
-- Core: JP Eje Compartido (assets/svg/jp-eje-compartido.svg)
-- Moebius Mind: Moebius Angular (assets/svg/moebius-angular.svg)
-- FrameDate: Viewfinder + Cronómetro (assets/svg/framedate-viewfinder.svg)
-- japt-watch: AOD + 8 iconos de clima geométricos (assets/svg/watch/)
-- Iconos internos 24x24 dp: trazo 2dp, butt/miter.
-
-## 5. Movimiento y Estados de IA
-- Curva única: cubic-bezier(0.22, 1, 0.36, 1) (cero rebote elástico).
-- Firma de entrada: 01 // SPINE (0–550ms) -> 02 // J + P (520–1100ms) -> 03 // AI CORE (1100–1650ms).
-- Hover / Reloj: rombo carmesí gira 90°. AI Thinking: pulso rítmico contenido en el rombo.
-
-## 6. Escala de Heatmap (5 Niveles)
-- Dark: 0 #1C1C20 | 1 #3F3F46 | 2 #71717A | 3 #F4F4F5 | 4 #DC2626
-- Light: 0 #E4E4E7 | 1 #D4D4D8 | 2 #A1A1AA | 3 #0C0C0E | 4 #DC2626
-
-## 7. Prohibiciones (Don'ts)
-- Cero glows neón, blobs, gradientes llamativos, biseles 3D o liquid glass.
-- No saturar con fondos rojos (#DC2626 máx. 5–10%).
-- No usar < />, estrellas ✦, emojis ni iconos redondeados.
-- Cero animaciones con spring/bounce/OvershootInterpolator.`
+      content: `# DESIGN.md — JAPT. Personal Brand & Multiplatform UI System (v1.1.0)`
     }
   };
 
@@ -401,6 +307,12 @@
     });
   }
 
+  /* Toast demo button */
+  const toastDemoBtn = document.getElementById("toast-demo-btn");
+  if (toastDemoBtn) {
+    toastDemoBtn.addEventListener("click", () => showToast("OK // EVENTO REGISTRADO EN CARBON MATTE"));
+  }
+
   /* Demo tabs */
   const demoTabs = document.querySelectorAll(".demo-tab");
   const tabOutput = document.getElementById("tab-output");
@@ -513,7 +425,7 @@
   const codeTabs = document.querySelectorAll("[data-code-tab]");
   const copyCodeBtn = document.getElementById("copy-code-btn");
   const downloadCodeBtn = document.getElementById("download-code-btn");
-  let activeSnippet = "css";
+  let activeSnippet = "agents";
 
   function renderCode(key) {
     if (!FILES[key]) return;
@@ -523,7 +435,23 @@
       btn.setAttribute("aria-pressed", String(btn.getAttribute("data-code-tab") === key));
     });
   }
-  renderCode("css");
+  renderCode("agents");
+
+  /* Hydrate full repo files when served over HTTP, keeping embedded fallback offline */
+  Object.values(FILES).forEach((file) => {
+    if (!file.url) return;
+    fetch(file.url)
+      .then((res) => (res.ok ? res.text() : null))
+      .then((text) => {
+        if (text) {
+          file.content = text;
+          if (FILES[activeSnippet] === file && codeDisplay) {
+            codeDisplay.textContent = text;
+          }
+        }
+      })
+      .catch(() => {});
+  });
 
   codeTabs.forEach((btn) => {
     btn.addEventListener("click", () => renderCode(btn.getAttribute("data-code-tab")));

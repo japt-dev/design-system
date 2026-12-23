@@ -27,7 +27,7 @@
           <polygon class="jp-diamond" points="50,43.58 58.42,52 50,60.42 41.58,52" fill="#DC2626" />
         </svg>
         <span class="brand-wordmark">JAPT<span class="crimson">.</span></span>
-        <span class="brand-divider"><span class="crimson">//</span> DESIGN SYSTEM v1.0</span>
+        <span class="brand-divider"><span class="crimson">//</span> DESIGN SYSTEM v1.1.0</span>
       </a>
 
       <nav class="site-nav" aria-label="Secciones del sistema">
@@ -80,13 +80,13 @@
               <span id="stage-state-label">STATE: ENTRANCE</span>
             </div>
 
-            <svg id="hero-iso" class="hero-iso is-replaying" viewBox="0 0 100 100" fill="none" role="img" aria-label="Isotipo oficial JAPT. JP Eje Compartido">
+            <svg id="hero-iso" class="hero-iso japt-mark is-replaying" viewBox="0 0 100 100" fill="none" role="img" aria-label="Isotipo oficial JAPT. JP Eje Compartido">
               <g stroke="currentColor" stroke-width="9" stroke-linecap="butt" stroke-linejoin="miter">
-                <path class="iso-spine" d="M 50 18 L 50 82" />
-                <path class="iso-j" d="M 50 82 L 24 82 L 24 64" />
-                <path class="iso-p" d="M 50 18 L 76 18 L 76 52 L 50 52" />
+                <path class="jp-spine" d="M 50 18 L 50 82" />
+                <path class="jp-j" d="M 50 82 L 24 82 L 24 64" />
+                <path class="jp-p" d="M 50 18 L 76 18 L 76 52 L 50 52" />
               </g>
-              <polygon class="iso-core" points="50,43.58 58.42,52 50,60.42 41.58,52" fill="#DC2626" />
+              <polygon class="jp-core" points="50,43.58 58.42,52 50,60.42 41.58,52" fill="#DC2626" />
             </svg>
 
             <div class="stage-meta-bottom">
@@ -226,8 +226,57 @@
         </div>
         <div class="ratio-legend">
           <span>90–95% MONOCROMÁTICO (CANVAS, SURFACES, RETÍCULAS, TEXTO)</span>
-          <span class="crimson">5–10% #DC2626 QUIRÚRGICO</span>
+          <span class="danger-text">5–10% #DC2626 QUIRÚRGICO</span>
         </div>
+      </div>
+
+      <div class="color-group-bar">
+        <span>PARES DE CONTRASTE PERMITIDOS <span class="crimson">//</span> WCAG AA</span>
+        <span>ACENTO GRÁFICO VS TEXTO ACCESIBLE</span>
+      </div>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Par de color</th>
+              <th>Ratio aprox.</th>
+              <th>Token / Regla</th>
+              <th>Uso permitido</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-mono">#F4F4F5 sobre #0C0C0E</td>
+              <td class="font-mono tnum">18.1:1</td>
+              <td class="font-mono">--text-primary</td>
+              <td>WCAG AAA — Títulos y texto principal en Dark Mode.</td>
+            </tr>
+            <tr>
+              <td class="font-mono">#A1A1AA sobre #0C0C0E</td>
+              <td class="font-mono tnum">7.5:1</td>
+              <td class="font-mono">--text-secondary</td>
+              <td>WCAG AAA — Metadatos, etiquetas y descripciones.</td>
+            </tr>
+            <tr>
+              <td class="font-mono">#EF4444 sobre #0C0C0E</td>
+              <td class="font-mono tnum">5.4:1</td>
+              <td class="font-mono">--japt-color-danger-text (Dark)</td>
+              <td>WCAG AA — Texto pequeño de error/alerta en modo oscuro.</td>
+            </tr>
+            <tr>
+              <td class="font-mono">#B91C1C sobre #F4F4F5</td>
+              <td class="font-mono tnum">6.0:1</td>
+              <td class="font-mono">--japt-color-danger-text (Light)</td>
+              <td>WCAG AA — Texto pequeño de error/alerta en modo claro.</td>
+            </tr>
+            <tr>
+              <td class="font-mono">#DC2626 sobre #0C0C0E</td>
+              <td class="font-mono tnum">4.31:1</td>
+              <td class="font-mono">--accent-crimson</td>
+              <td><strong>Solo gráficos:</strong> rombo <code>◆</code>, punto <code>JAPT.</code>, <code>//</code>, bordes activos, pico heatmap o fondo REC.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -300,6 +349,36 @@
           </div>
         </div>
       </div>
+
+      <div class="color-group-bar">
+        <span>ESCALA TIPOGRÁFICA FORMAL <span class="crimson">//</span> TYPOGRAPHY.SCALE</span>
+        <span>WEB (REM) · ANDROID / WEAR OS (SP)</span>
+      </div>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Token</th>
+              <th>Familia</th>
+              <th>Peso</th>
+              <th>Web / Android</th>
+              <th>Line Height</th>
+              <th>Tracking</th>
+              <th>Uso</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="font-mono">display</td><td>Space Grotesk</td><td class="font-mono">700</td><td class="font-mono tnum">3rem / 48sp</td><td class="font-mono tnum">1.05</td><td class="font-mono tnum">-0.03em</td><td>Hero, contadores principales</td></tr>
+            <tr><td class="font-mono">h1</td><td>Space Grotesk</td><td class="font-mono">700</td><td class="font-mono tnum">2rem / 32sp</td><td class="font-mono tnum">1.15</td><td class="font-mono tnum">-0.02em</td><td>Títulos de sección</td></tr>
+            <tr><td class="font-mono">h2</td><td>Space Grotesk</td><td class="font-mono">700</td><td class="font-mono tnum">1.375rem / 22sp</td><td class="font-mono tnum">1.25</td><td class="font-mono tnum">-0.015em</td><td>Subtítulos, tarjetas</td></tr>
+            <tr><td class="font-mono">h3</td><td>Space Grotesk</td><td class="font-mono">700</td><td class="font-mono tnum">1.0625rem / 17sp</td><td class="font-mono tnum">1.3</td><td class="font-mono tnum">-0.01em</td><td>Bloques internos</td></tr>
+            <tr><td class="font-mono">body</td><td>Inter</td><td class="font-mono">400</td><td class="font-mono tnum">0.9375rem / 15sp</td><td class="font-mono tnum">1.6</td><td class="font-mono tnum">0em</td><td>Lectura principal</td></tr>
+            <tr><td class="font-mono">body-sm</td><td>Inter</td><td class="font-mono">400/500</td><td class="font-mono tnum">0.8125rem / 13sp</td><td class="font-mono tnum">1.5</td><td class="font-mono tnum">0em</td><td>Descripciones, ayuda</td></tr>
+            <tr><td class="font-mono">mono-label</td><td>JetBrains Mono</td><td class="font-mono">500</td><td class="font-mono tnum">0.75rem / 12sp</td><td class="font-mono tnum">1.2</td><td class="font-mono tnum">0.08em</td><td>Prefijos 01 //, badges, metadatos</td></tr>
+            <tr><td class="font-mono">mono-metric</td><td>JetBrains Mono</td><td class="font-mono">500</td><td class="font-mono tnum">1.5rem / 24sp</td><td class="font-mono tnum">1.1</td><td class="font-mono tnum">0.02em</td><td>Relojes, rachas, timers (tnum)</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <!-- 04 // GEOMETRÍA & COMPONENTES -->
@@ -348,9 +427,10 @@
       <div class="component-lab">
         <div class="lab-pane">
           <div>
-            <div class="lab-group-label">BOTONES &amp; ESTADO DE GRABACIÓN</div>
+            <div class="lab-group-label">BOTONES &amp; ESTADOS (MONOCROMÁTICO · DISABLED · REC)</div>
             <div class="btn-row">
               <button class="btn btn-primary" type="button">Acción Primaria</button>
+              <button class="btn btn-primary" type="button" disabled>Primario Disabled</button>
               <button class="btn btn-secondary" type="button">Secundaria 1px</button>
               <button id="rec-toggle" class="btn btn-crimson btn-mono" type="button" aria-pressed="true">
                 <span class="rec-dot" aria-hidden="true"></span>
@@ -360,9 +440,33 @@
           </div>
 
           <div>
-            <div class="lab-group-label">INPUT MECÁNICO (4PX · SURFACE 2)</div>
-            <label for="demo-input" class="skip-link">Nota rápida</label>
-            <input id="demo-input" class="field-input" type="text" value="01 // Captura rápida en Carbon Matte" />
+            <div class="lab-group-label">INPUTS MECÁNICOS — DEFAULT · FOCUS-VISIBLE · ERROR</div>
+            <div style="display: grid; gap: 12px;">
+              <div>
+                <label for="demo-input" class="skip-link">Nota rápida</label>
+                <input id="demo-input" class="field-input" type="text" value="01 // Captura rápida en Carbon Matte" />
+              </div>
+              <div>
+                <label for="demo-input-focus" class="skip-link">Input con focus-visible</label>
+                <input id="demo-input-focus" class="field-input field-input--focus-demo" type="text" value="Estado :focus-visible (2px solid, offset 2px)" aria-describedby="focus-help" />
+                <p id="focus-help" class="font-mono secondary" style="margin: 6px 0 0; font-size: 11px;">TOKEN: --japt-focus-width: 2px · --japt-focus-offset: 2px</p>
+              </div>
+              <div>
+                <label for="demo-input-error" class="skip-link">Input en estado error</label>
+                <input id="demo-input-error" class="field-input field-input--error" type="text" value="token_invalido" aria-invalid="true" aria-describedby="error-help" />
+                <p id="error-help" class="field-error-msg">ERR // Formato no válido (texto WCAG AA via --japt-color-danger-text)</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="lab-group-label">ESTADOS SEMÁNTICOS MONOCROMÁTICOS &amp; TOAST</div>
+            <div class="semantic-badges" style="margin-bottom: 12px;">
+              <span class="semantic-badge"><span class="crimson">OK //</span> SINCRONIZADO</span>
+              <span class="semantic-badge"><span class="crimson">WARN //</span> COLA OFFLINE (2)</span>
+              <span class="semantic-badge semantic-badge--info">INFO // CACHE LOCAL</span>
+              <button id="toast-demo-btn" class="btn btn-secondary btn-mono" type="button">Probar Toast</button>
+            </div>
           </div>
 
           <div>
@@ -522,6 +626,75 @@
         <span>ASSETS/SVG/WATCH/WEATHER/</span>
       </div>
       <div class="icon-grid icon-grid--weather is-amoled-preview" id="watch-weather-grid"></div>
+
+      <!-- Favicons & App Icons -->
+      <div class="color-group-bar">
+        <span>FAVICONS &amp; APP ICONS <span class="crimson">//</span> ISOTIPO STANDALONE Y SAFE ZONE</span>
+        <span>16PX · 32PX · 48PX · 108DP / 66DP</span>
+      </div>
+      <div class="grid-2">
+        <div class="cell" style="border-bottom: none;">
+          <p class="section-kicker">WEB FAVICONS <span class="crimson">//</span> DARK &amp; LIGHT (ESCALA REAL)</p>
+          <p class="cell-text">Usar únicamente el isotipo <strong>JP Eje Compartido</strong> sin wordmark en tamaños reducidos.</p>
+          <div class="favicon-row">
+            <div class="favicon-item">
+              <div class="favicon-box favicon-box--dark" style="width: 16px; height: 16px;">
+                <svg width="14" height="14" viewBox="0 0 100 100" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="11" stroke-linecap="butt" stroke-linejoin="miter"><path d="M50 18L50 82M50 82L24 82L24 64M50 18L76 18L76 52L50 52"/></g><polygon points="50,43.58 58.42,52 50,60.42 41.58,52" fill="#DC2626"/></svg>
+              </div>
+              <span class="tnum">16×16</span>
+            </div>
+            <div class="favicon-item">
+              <div class="favicon-box favicon-box--dark" style="width: 32px; height: 32px;">
+                <svg width="26" height="26" viewBox="0 0 100 100" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="9" stroke-linecap="butt" stroke-linejoin="miter"><path d="M50 18L50 82M50 82L24 82L24 64M50 18L76 18L76 52L50 52"/></g><polygon points="50,43.58 58.42,52 50,60.42 41.58,52" fill="#DC2626"/></svg>
+              </div>
+              <span class="tnum">32×32</span>
+            </div>
+            <div class="favicon-item">
+              <div class="favicon-box favicon-box--dark" style="width: 48px; height: 48px;">
+                <svg width="38" height="38" viewBox="0 0 100 100" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="9" stroke-linecap="butt" stroke-linejoin="miter"><path d="M50 18L50 82M50 82L24 82L24 64M50 18L76 18L76 52L50 52"/></g><polygon points="50,43.58 58.42,52 50,60.42 41.58,52" fill="#DC2626"/></svg>
+              </div>
+              <span class="tnum">48×48</span>
+            </div>
+            <div class="favicon-item">
+              <div class="favicon-box favicon-box--light" style="width: 16px; height: 16px;">
+                <svg width="14" height="14" viewBox="0 0 100 100" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="11" stroke-linecap="butt" stroke-linejoin="miter"><path d="M50 18L50 82M50 82L24 82L24 64M50 18L76 18L76 52L50 52"/></g><polygon points="50,43.58 58.42,52 50,60.42 41.58,52" fill="#DC2626"/></svg>
+              </div>
+              <span class="tnum">16px L</span>
+            </div>
+            <div class="favicon-item">
+              <div class="favicon-box favicon-box--light" style="width: 32px; height: 32px;">
+                <svg width="26" height="26" viewBox="0 0 100 100" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="9" stroke-linecap="butt" stroke-linejoin="miter"><path d="M50 18L50 82M50 82L24 82L24 64M50 18L76 18L76 52L50 52"/></g><polygon points="50,43.58 58.42,52 50,60.42 41.58,52" fill="#DC2626"/></svg>
+              </div>
+              <span class="tnum">32px L</span>
+            </div>
+            <div class="favicon-item">
+              <div class="favicon-box favicon-box--light" style="width: 48px; height: 48px;">
+                <svg width="38" height="38" viewBox="0 0 100 100" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="9" stroke-linecap="butt" stroke-linejoin="miter"><path d="M50 18L50 82M50 82L24 82L24 64M50 18L76 18L76 52L50 52"/></g><polygon points="50,43.58 58.42,52 50,60.42 41.58,52" fill="#DC2626"/></svg>
+              </div>
+              <span class="tnum">48px L</span>
+            </div>
+          </div>
+        </div>
+        <div class="cell" style="border-bottom: none;">
+          <p class="section-kicker">SAFE ZONE <span class="crimson">//</span> ANDROID ADAPTIVE &amp; WEAR OS</p>
+          <p class="cell-text">Canvas Android <code>108dp</code> con zona segura circular de <code>66dp</code>. Wear OS circular sobre True AMOLED <code>#000000</code>.</p>
+          <div class="safezone-demo">
+            <div class="safezone-canvas" title="Android Adaptive Icon 108dp / 66dp safe zone">
+              <span class="safezone-ring" aria-hidden="true"></span>
+              <svg width="56" height="56" viewBox="0 0 100 100" fill="none" aria-hidden="true"><g stroke="#F4F4F5" stroke-width="9" stroke-linecap="butt" stroke-linejoin="miter"><path d="M50 18L50 82M50 82L24 82L24 64M50 18L76 18L76 52L50 52"/></g><polygon points="50,43.58 58.42,52 50,60.42 41.58,52" fill="#DC2626"/></svg>
+            </div>
+            <div class="safezone-canvas safezone-canvas--wear" title="Wear OS Circular True AMOLED">
+              <span class="safezone-ring" aria-hidden="true"></span>
+              <svg width="56" height="56" viewBox="0 0 100 100" fill="none" aria-hidden="true"><g stroke="#F4F4F5" stroke-width="9" stroke-linecap="butt" stroke-linejoin="miter"><path d="M50 18L50 82M50 82L24 82L24 64M50 18L76 18L76 52L50 52"/></g><polygon points="50,43.58 58.42,52 50,60.42 41.58,52" fill="#DC2626"/></svg>
+            </div>
+            <div class="font-mono secondary" style="font-size: 11px; line-height: 1.7;">
+              <div>CANVAS: 108×108 DP</div>
+              <div class="danger-text">SAFE ZONE: 66 DP ◯</div>
+              <div>WEAR OS: #000000 AMOLED</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- 06 // MOVIMIENTO & ESTADOS DE IA -->
@@ -556,8 +729,8 @@
         </div>
       </div>
 
-      <div class="cell" style="border-right: none; border-bottom: none;">
-        <p class="section-kicker">SECUENCIA DE ENTRADA <span class="crimson">//</span> 1650MS TOTAL</p>
+      <div class="cell" style="border-right: none;">
+        <p class="section-kicker">SECUENCIA DE ENTRADA <span class="crimson">//</span> 1650MS TOTAL (MONOTÓNICA, CERO OVERSHOOT)</p>
         <div class="timeline-bars">
           <div class="tl-row">
             <span>01 // SPINE</span>
@@ -572,9 +745,17 @@
           <div class="tl-row">
             <span>03 // AI CORE</span>
             <div class="tl-rail"><div class="tl-fill tl-fill--crimson" style="left: 66.6%; width: 33.4%;"></div></div>
-            <span class="tnum crimson">1100–1650ms</span>
+            <span class="tnum danger-text">1100–1650ms</span>
           </div>
         </div>
+      </div>
+
+      <div class="callout-bar">
+        <span class="diamond-bullet" aria-hidden="true"></span>
+        <span>
+          <strong>Duraciones:</strong> <code>instant 100ms</code> · <code>fast 150ms</code> · <code>normal 250ms</code> · <code>slow 400ms</code> · <code>signature 1650ms</code>.
+          <strong>Reduced Motion:</strong> en Web usar <code>prefers-reduced-motion: reduce</code> (estado final inmediato); en Android/Wear OS respetar <code>Settings.Global.ANIMATOR_DURATION_SCALE == 0f</code> y sustituir el pulso AI Thinking por un indicador estático.
+        </span>
       </div>
     </section>
 
@@ -645,7 +826,8 @@
       <div class="code-panel">
         <div class="code-toolbar">
           <div class="btn-row">
-            <button class="btn btn-ghost btn-mono" type="button" data-code-tab="css" aria-pressed="true">tokens.css</button>
+            <button class="btn btn-ghost btn-mono" type="button" data-code-tab="agents" aria-pressed="true">AGENTS.md</button>
+            <button class="btn btn-ghost btn-mono" type="button" data-code-tab="css" aria-pressed="false">tokens.css</button>
             <button class="btn btn-ghost btn-mono" type="button" data-code-tab="json" aria-pressed="false">tokens.json</button>
             <button class="btn btn-ghost btn-mono" type="button" data-code-tab="design" aria-pressed="false">DESIGN.md</button>
           </div>
@@ -660,7 +842,7 @@
 
     <footer class="site-footer">
       <div>
-        <strong>JAPT<span class="crimson">.</span></strong> // DESIGN SYSTEM v1.0.0 — BY JAPT<span class="crimson">.</span>DEV (<a href="https://github.com/japt-dev/design-system" target="_blank" rel="noopener noreferrer" style="color: inherit;">@pulido.dev</a>)
+        <strong>JAPT<span class="crimson">.</span></strong> // DESIGN SYSTEM v1.1.0 — BY JAPT<span class="crimson">.</span>DEV (<a href="https://japt.dev" target="_blank" rel="noopener noreferrer" style="color: inherit;">@pulido.dev</a>)
       </div>
       <div class="footer-links">
         <button type="button" class="footer-link-btn" data-doc-viewer="design">DESIGN.md</button>
