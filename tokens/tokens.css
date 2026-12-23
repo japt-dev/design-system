@@ -1,4 +1,4 @@
-/* JAPT. Personal Brand & UI System — CSS Tokens (v1.2.0) */
+/* AUTO-GENERATED FROM tokens/tokens.json (v1.3.0) — DO NOT EDIT MANUALLY. */
 :root {
   /* Color — Dark Mode (Principal) */
   --bg-amoled: #000000;
@@ -122,4 +122,15 @@
   --heatmap-4: #DC2626;
 
   --japt-focus-color: #0C0C0E;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0.01ms;
+    --duration-fast: 0.01ms;
+    --duration-normal: 0.01ms;
+    --duration-slow: 0.01ms;
+    --duration-skeleton: 0.01ms;
+    --duration-signature: 0.01ms;
+  }
 }

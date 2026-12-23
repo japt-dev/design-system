@@ -1,4 +1,4 @@
-# DESIGN.md — JAPT. Personal Brand & Multiplatform UI System (`v1.2.0`)
+# DESIGN.md — JAPT. Personal Brand & Multiplatform UI System (`v1.3.0`)
 
 > **Identidad:** Ingeniería industrial suiza minimalista para Jorge Pulido (`japt.dev` / `@pulido.dev`).
 > **Principio rector:** Rigor arquitectónico, alto contraste monocromático, retículas modulares limpias (`1px`/`1dp`) y uso quirúrgico del rojo carmesí (`#DC2626`, 5–10 % máximo).
@@ -163,3 +163,15 @@ Todo producto propio con identidad independiente debe construirse con las mismas
 - No usar clichés de código (`< />`) ni estrellas curvas genéricas de IA (`✦`) en lugar del rombo central `◆`.
 - No usar emojis ni iconos redondeados en barras, botones o widgets.
 - No usar animaciones con rebote elástico (`spring`, `bounce`, `OvershootInterpolator`, `scale(1.06)`).
+
+---
+
+## 9. Consumo Nativo (Android / Wear OS) y Generador de Tokens
+
+> **Regla de fuente única de verdad:** Nunca editar `tokens/tokens.css`, `tokens/android/JaptTokens.kt`, `tokens/wear/JaptWearTokens.kt` ni `tokens/android/japt_colors.xml` manualmente; modificar `tokens/tokens.json` y ejecutar `npm run build:tokens`.
+
+- **Generar todas las plataformas:** `npm run build:tokens` (Node.js ≥ 18 nativo, cero dependencias externas).
+- **Validar paridad en CI / local:** `npm run check:tokens` (falla con exit code `1` si alguna salida está desfasada).
+- **Android Jetpack Compose:** importar `dev.japt.designsystem.tokens.*` desde [`tokens/android/JaptTokens.kt`](tokens/android/JaptTokens.kt) (`JaptColors`, `JaptDarkColorScheme`, `JaptLightColorScheme` con `dynamicColor = false`, `JaptRadii`, `JaptSpace`, `JaptMotion`, `JaptTypography`).
+- **Android Views / Glance Widgets:** copiar [`tokens/android/japt_colors.xml`](tokens/android/japt_colors.xml) en `res/values/`.
+- **Wear OS Compose:** importar `dev.japt.designsystem.wear.JaptWearTokens` desde [`tokens/wear/JaptWearTokens.kt`](tokens/wear/JaptWearTokens.kt) (True AMOLED `#000000`, AOD, `CircularSafeZoneRatio = 0.61f` y `isReducedMotionEnabled(context)`).

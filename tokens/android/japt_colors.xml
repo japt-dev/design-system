@@ -1,0 +1,33 @@
+<!-- AUTO-GENERATED FROM tokens/tokens.json (v1.3.0) — DO NOT EDIT MANUALLY. -->
+<resources>
+    <!-- Dark Mode (Principal — Carbon Matte & True AMOLED) -->
+    <color name="japt_amoled">#000000</color>
+    <color name="japt_canvas_dark">#0C0C0E</color>
+    <color name="japt_surface_1_dark">#141417</color>
+    <color name="japt_surface_2_dark">#1C1C20</color>
+    <color name="japt_lockstar_dark">#EB0C0C0E</color>
+    <color name="japt_border_grid_dark">#27272A</color>
+    <color name="japt_text_primary_dark">#F4F4F5</color>
+    <color name="japt_text_secondary_dark">#A1A1AA</color>
+    <color name="japt_text_muted_dark">#71717A</color>
+    <color name="japt_danger_text_dark">#EF4444</color>
+    <color name="japt_skeleton_base_dark">#141417</color>
+    <color name="japt_skeleton_highlight_dark">#1C1C20</color>
+
+    <!-- Light Mode -->
+    <color name="japt_canvas_light">#F4F4F5</color>
+    <color name="japt_canvas_alt_light">#F8F8FA</color>
+    <color name="japt_surface_1_light">#FFFFFF</color>
+    <color name="japt_surface_2_light">#E4E4E7</color>
+    <color name="japt_border_grid_light">#D4D4D8</color>
+    <color name="japt_text_primary_light">#0C0C0E</color>
+    <color name="japt_text_secondary_light">#52525B</color>
+    <color name="japt_danger_text_light">#B91C1C</color>
+    <color name="japt_skeleton_base_light">#E4E4E7</color>
+    <color name="japt_skeleton_highlight_light">#F4F4F5</color>
+
+    <!-- Surgical Accent & Wear OS AOD -->
+    <color name="japt_accent_crimson">#DC2626</color>
+    <color name="japt_aod_stroke">#52525B</color>
+    <color name="japt_aod_core">#991B1B</color>
+</resources>

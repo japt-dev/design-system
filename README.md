@@ -4,7 +4,7 @@
 
 [![Brand](https://img.shields.io/badge/brand-JAPT.-0C0C0E?style=flat-square)](DESIGN.md)
 [![Accent](https://img.shields.io/badge/accent-%23DC2626-DC2626?style=flat-square)](tokens/tokens.json)
-[![Version](https://img.shields.io/badge/version-1.2.0-0C0C0E?style=flat-square)](DESIGN.md)
+[![Version](https://img.shields.io/badge/version-1.3.0-0C0C0E?style=flat-square)](DESIGN.md)
 [![Live Docs](https://img.shields.io/badge/docs-GitHub%20Pages-0C0C0E?style=flat-square)](https://japt-dev.github.io/design-system/)
 
 ---
@@ -18,12 +18,21 @@ design-system/
 ├── app.js                           # Interactividad: theme toggle, blueprints, heatmap, motion y copy
 ├── .nojekyll                        # Desactiva Jekyll para servir estáticos directos en GitHub Pages
 ├── DESIGN.md                        # Guía maestra: color, tipografía, geometría, movimiento, iconografía y Do's/Don'ts
+├── package.json                     # Scripts build:tokens y check:tokens (Node >=18 nativo)
+├── scripts/
+│   └── build-tokens.mjs             # Generador multiplataforma desde tokens/tokens.json
+├── .github/workflows/
+│   └── verify-tokens.yml            # CI: paridad byte a byte de tokens + sintaxis app.js
 ├── tokens/
-│   ├── tokens.json                  # Tokens canónicos multiplataforma
-│   ├── tokens.css                   # Variables CSS listas para web / Tailwind
-│   └── android/
-│       ├── colors.xml               # Recursos Android (Modo Claro)
-│       └── colors-night.xml         # Recursos Android (Carbon Matte Dark)
+│   ├── tokens.json                  # Única fuente de verdad (editable)
+│   ├── tokens.css                   # Generado — Web (Dark + Light + reduced-motion)
+│   ├── android/
+│   │   ├── JaptTokens.kt            # Generado — Jetpack Compose (Colors, Space, Radii, Motion, Type)
+│   │   ├── japt_colors.xml          # Generado — Android Views / Glance Widgets / Resources
+│   │   ├── colors.xml               # Recursos Android heredados (Modo Claro)
+│   │   └── colors-night.xml         # Recursos Android heredados (Carbon Matte Dark)
+│   └── wear/
+│       └── JaptWearTokens.kt        # Generado — Wear OS Compose (True AMOLED #000000 + AOD)
 └── assets/
     ├── svg/
     │   ├── jp-eje-compartido.svg    # Isotipo oficial JAPT. (01 // JP Eje Compartido)
