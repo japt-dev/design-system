@@ -44,14 +44,19 @@ function contrastRatio(fg, bg) {
 }
 
 const WCAG_CHECKS = [
-  // Dark Mode
+  // Dark Mode text (WCAG AA >= 4.5:1)
   { name: "Dark primary text", fg: tokens.color.dark.textPrimary, bg: tokens.color.dark.canvas, min: 4.5 },
   { name: "Dark secondary text", fg: tokens.color.dark.textSecondary, bg: tokens.color.dark.canvas, min: 4.5 },
   { name: "Dark danger text", fg: tokens.state.semantic.danger.textDark, bg: tokens.color.dark.canvas, min: 4.5 },
-  // Light Mode
+  // Light Mode text (WCAG AA >= 4.5:1)
   { name: "Light primary text", fg: tokens.color.light.textPrimary, bg: tokens.color.light.canvas, min: 4.5 },
   { name: "Light secondary text", fg: tokens.color.light.textSecondary, bg: tokens.color.light.canvas, min: 4.5 },
-  { name: "Light danger text", fg: tokens.state.semantic.danger.textLight, bg: tokens.color.light.canvas, min: 4.5 }
+  { name: "Light danger text", fg: tokens.state.semantic.danger.textLight, bg: tokens.color.light.canvas, min: 4.5 },
+  // Destructive button text (WCAG AA >= 4.5:1)
+  { name: "Danger button text", fg: tokens.color.accent.textOnDanger, bg: tokens.color.accent.crimson, min: 4.5 },
+  // Non-text UI control borders (WCAG 1.4.11 >= 3.0:1)
+  { name: "Dark control border", fg: tokens.color.dark.borderControl, bg: tokens.color.dark.surface2, min: 3.0 },
+  { name: "Light control border", fg: tokens.color.light.borderControl, bg: tokens.color.light.surface2, min: 3.0 }
 ];
 
 for (const check of WCAG_CHECKS) {
@@ -141,10 +146,12 @@ function generateCss(t) {
   --bg-surface-2: ${d.surface2};
   --bg-lockstar: ${argbHexToRgba(d.lockstar)};
   --border-grid: ${d.borderGrid};
+  --border-control: ${d.borderControl};
   --text-primary: ${d.textPrimary};
   --text-secondary: ${d.textSecondary};
   --text-muted: ${d.textMuted};
   --accent-crimson: ${a.crimson};
+  --text-on-danger: ${a.textOnDanger};
   --btn-primary-bg: ${d.buttonPrimaryBg};
   --btn-primary-fg: ${d.buttonPrimaryFg};
 
@@ -205,6 +212,7 @@ ${durLines}
   --bg-surface-1: ${l.surface1};
   --bg-surface-2: ${l.surface2};
   --border-grid: ${l.borderGrid};
+  --border-control: ${l.borderControl};
   --text-primary: ${l.textPrimary};
   --text-secondary: ${l.textSecondary};
   --text-muted: ${l.textMuted};
@@ -291,10 +299,12 @@ object JaptColors {
     val Surface2 = ${hexToCompose(d.surface2)}
     val LockStar = ${hexToCompose(d.lockstar)}
     val GraphiteGrid = ${hexToCompose(d.borderGrid)}
+    val ControlBorder = ${hexToCompose(d.borderControl)}
     val OffWhite = ${hexToCompose(d.textPrimary)}
     val SilverGray = ${hexToCompose(d.textSecondary)}
     val TextMuted = ${hexToCompose(d.textMuted)}
     val Crimson = ${hexToCompose(a.crimson)}
+    val TextOnDanger = ${hexToCompose(a.textOnDanger)}
     val DangerTextDark = ${hexToCompose(st.semantic.danger.textDark)}
     val SkeletonBase = ${hexToCompose(st.skeleton.base)}
     val SkeletonHighlight = ${hexToCompose(st.skeleton.highlight)}
@@ -305,6 +315,7 @@ object JaptColors {
     val LightSurface1 = ${hexToCompose(l.surface1)}
     val LightSurface2 = ${hexToCompose(l.surface2)}
     val LightBorder = ${hexToCompose(l.borderGrid)}
+    val LightControlBorder = ${hexToCompose(l.borderControl)}
     val LightTextPrimary = ${hexToCompose(l.textPrimary)}
     val LightTextSecondary = ${hexToCompose(l.textSecondary)}
     val DangerTextLight = ${hexToCompose(st.semantic.danger.textLight)}
@@ -334,7 +345,7 @@ val JaptDarkColorScheme = darkColorScheme(
     onSurfaceVariant = JaptColors.SilverGray,
     outline = JaptColors.GraphiteGrid,
     error = JaptColors.Crimson,
-    onError = JaptColors.OffWhite
+    onError = JaptColors.TextOnDanger
 )
 
 /** Always apply with dynamicColor = false to preserve monochrome + surgical crimson identity. */
@@ -351,7 +362,7 @@ val JaptLightColorScheme = lightColorScheme(
     onSurfaceVariant = JaptColors.LightTextSecondary,
     outline = JaptColors.LightBorder,
     error = JaptColors.Crimson,
-    onError = JaptColors.OffWhite
+    onError = JaptColors.TextOnDanger
 )
 
 object JaptRadii {
@@ -491,44 +502,60 @@ object JaptWearTokens {
 `;
 }
 
-function generateAndroidXml(t) {
-  const d = t.color.dark;
+function generateAndroidValuesXml(t) {
   const l = t.color.light;
   const a = t.color.accent;
   const st = t.state;
 
   return `<!-- ${HEADER_TEXT} -->
+<!-- Android res/values/japt_colors.xml (Light Mode & Shared Tokens) -->
 <resources>
-    <!-- Dark Mode (Principal — Carbon Matte & True AMOLED) -->
-    <color name="japt_amoled">${d.amoled}</color>
-    <color name="japt_canvas_dark">${d.canvas}</color>
-    <color name="japt_surface_1_dark">${d.surface1}</color>
-    <color name="japt_surface_2_dark">${d.surface2}</color>
-    <color name="japt_lockstar_dark">${d.lockstar}</color>
-    <color name="japt_border_grid_dark">${d.borderGrid}</color>
-    <color name="japt_text_primary_dark">${d.textPrimary}</color>
-    <color name="japt_text_secondary_dark">${d.textSecondary}</color>
-    <color name="japt_text_muted_dark">${d.textMuted}</color>
-    <color name="japt_danger_text_dark">${st.semantic.danger.textDark}</color>
-    <color name="japt_skeleton_base_dark">${st.skeleton.base}</color>
-    <color name="japt_skeleton_highlight_dark">${st.skeleton.highlight}</color>
-
-    <!-- Light Mode -->
-    <color name="japt_canvas_light">${l.canvas}</color>
-    <color name="japt_canvas_alt_light">${l.canvasAlt}</color>
-    <color name="japt_surface_1_light">${l.surface1}</color>
-    <color name="japt_surface_2_light">${l.surface2}</color>
-    <color name="japt_border_grid_light">${l.borderGrid}</color>
-    <color name="japt_text_primary_light">${l.textPrimary}</color>
-    <color name="japt_text_secondary_light">${l.textSecondary}</color>
-    <color name="japt_danger_text_light">${st.semantic.danger.textLight}</color>
-    <color name="japt_skeleton_base_light">${st.skeleton.baseLight}</color>
-    <color name="japt_skeleton_highlight_light">${st.skeleton.highlightLight}</color>
+    <color name="japt_amoled">${t.color.dark.amoled}</color>
+    <color name="japt_canvas">${l.canvas}</color>
+    <color name="japt_canvas_alt">${l.canvasAlt}</color>
+    <color name="japt_surface_1">${l.surface1}</color>
+    <color name="japt_surface_2">${l.surface2}</color>
+    <color name="japt_border_grid">${l.borderGrid}</color>
+    <color name="japt_border_control">${l.borderControl}</color>
+    <color name="japt_text_primary">${l.textPrimary}</color>
+    <color name="japt_text_secondary">${l.textSecondary}</color>
+    <color name="japt_text_muted">${l.textMuted}</color>
+    <color name="japt_btn_primary_bg">${l.buttonPrimaryBg}</color>
+    <color name="japt_btn_primary_fg">${l.buttonPrimaryFg}</color>
+    <color name="japt_danger_text">${st.semantic.danger.textLight}</color>
+    <color name="japt_skeleton_base">${st.skeleton.baseLight}</color>
+    <color name="japt_skeleton_highlight">${st.skeleton.highlightLight}</color>
 
     <!-- Surgical Accent & Wear OS AOD -->
     <color name="japt_accent_crimson">${a.crimson}</color>
+    <color name="japt_text_on_danger">${a.textOnDanger}</color>
     <color name="japt_aod_stroke">#52525B</color>
     <color name="japt_aod_core">#991B1B</color>
+</resources>
+`;
+}
+
+function generateAndroidNightXml(t) {
+  const d = t.color.dark;
+  const st = t.state;
+
+  return `<!-- ${HEADER_TEXT} -->
+<!-- Android res/values-night/japt_colors.xml (Carbon Matte Dark Mode) -->
+<resources>
+    <color name="japt_canvas">${d.canvas}</color>
+    <color name="japt_surface_1">${d.surface1}</color>
+    <color name="japt_surface_2">${d.surface2}</color>
+    <color name="japt_lockstar">${d.lockstar}</color>
+    <color name="japt_border_grid">${d.borderGrid}</color>
+    <color name="japt_border_control">${d.borderControl}</color>
+    <color name="japt_text_primary">${d.textPrimary}</color>
+    <color name="japt_text_secondary">${d.textSecondary}</color>
+    <color name="japt_text_muted">${d.textMuted}</color>
+    <color name="japt_btn_primary_bg">${d.buttonPrimaryBg}</color>
+    <color name="japt_btn_primary_fg">${d.buttonPrimaryFg}</color>
+    <color name="japt_danger_text">${st.semantic.danger.textDark}</color>
+    <color name="japt_skeleton_base">${st.skeleton.base}</color>
+    <color name="japt_skeleton_highlight">${st.skeleton.highlight}</color>
 </resources>
 `;
 }
@@ -536,7 +563,8 @@ function generateAndroidXml(t) {
 const OUTPUTS = [
   { rel: "tokens/tokens.css", content: generateCss(tokens) },
   { rel: "tokens/android/JaptTokens.kt", content: generateAndroidKotlin(tokens) },
-  { rel: "tokens/android/japt_colors.xml", content: generateAndroidXml(tokens) },
+  { rel: "tokens/android/values/japt_colors.xml", content: generateAndroidValuesXml(tokens) },
+  { rel: "tokens/android/values-night/japt_colors.xml", content: generateAndroidNightXml(tokens) },
   { rel: "tokens/wear/JaptWearTokens.kt", content: generateWearKotlin(tokens) }
 ];
 
@@ -559,7 +587,38 @@ for (const { rel, content } of OUTPUTS) {
   }
 }
 
+if (checkMode) {
+  // SemVer parity check across repository metadata and docs
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
+  if (pkg.version !== VERSION) {
+    console.error(`SEMVER MISMATCH: package.json (${pkg.version}) != tokens.json (${VERSION})`);
+    outOfSync++;
+  }
+  for (const doc of ["DESIGN.md", "README.md", "index.html"]) {
+    const text = fs.readFileSync(path.join(ROOT, doc), "utf8");
+    if (!text.includes(VERSION)) {
+      console.error(`SEMVER MISSING: ${doc} does not reference v${VERSION}`);
+      outOfSync++;
+    }
+  }
+
+  // Orphan CSS variables check in styles.css
+  const cssTokensText = OUTPUTS[0].content;
+  const stylesText = fs.readFileSync(path.join(ROOT, "styles.css"), "utf8");
+  const usedVars = new Set([...stylesText.matchAll(/var\((--[a-z0-9-]+)\)/g)].map((m) => m[1]));
+  for (const v of usedVars) {
+    if (!cssTokensText.includes(`${v}:`) && !stylesText.includes(`${v}:`)) {
+      console.error(`ORPHAN CSS VAR: ${v} used in styles.css is not defined in tokens/tokens.css`);
+      outOfSync++;
+    }
+  }
+  if (outOfSync === 0) {
+    console.log(`SEMVER OK: v${VERSION} across package.json, tokens.json, DESIGN.md, README.md, index.html`);
+    console.log(`CSS VARS OK: ${usedVars.size} variables verified in styles.css`);
+  }
+}
+
 if (checkMode && outOfSync > 0) {
-  console.error(`\n${outOfSync} generated token file(s) out of sync with tokens/tokens.json.`);
+  console.error(`\n${outOfSync} check(s) failed.`);
   process.exit(1);
 }

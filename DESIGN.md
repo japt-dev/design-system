@@ -1,4 +1,4 @@
-# DESIGN.md — JAPT. Personal Brand & Multiplatform UI System (`v1.3.1`)
+# DESIGN.md — JAPT. Personal Brand & Multiplatform UI System (`v1.4.0`)
 
 > **Identidad:** Ingeniería industrial suiza minimalista para Jorge Pulido (`japt.dev` / `@pulido.dev`).
 > **Principio rector:** Rigor arquitectónico, alto contraste monocromático, retículas modulares limpias (`1px`/`1dp`) y uso quirúrgico del rojo carmesí (`#DC2626`, 5–10 % máximo).
@@ -16,12 +16,14 @@
 | `--bg-surface-1` | `#141417` | Tarjetas, paneles, widgets home, sidebars y barras |
 | `--bg-surface-2` | `#1C1C20` | Inputs, estados hover, cajas de métricas, nivel 0 heatmap |
 | `--bg-lockstar` | `#EB0C0C0E` | Widgets sobre pantalla de bloqueo (92% opacidad + borde `#27272A`) |
-| `--border-grid` | `#27272A` | Retículas suizas y divisores (`1px` / `1dp solid`) |
+| `--border-grid` | `#27272A` | Retículas suizas y divisores estructurales (`1px` / `1dp solid`) |
+| `--border-control` | `#71717A` | Bordes de controles e inputs (`3.51:1` sobre Surface 2, WCAG 1.4.11) |
 | `--text-primary` | `#F4F4F5` | Títulos, texto principal, trazos del isotipo, botón primario |
 | `--text-secondary` | `#A1A1AA` | Metadatos, etiquetas técnicas, descripciones |
-| `--text-muted` | `#71717A` | Footers y etiquetas auxiliares (contraste WCAG AA) |
-| `--accent-crimson` | `#DC2626` | Acento gráfico: rombo `◆`, punto `JAPT.`, prefijos `//`, bordes activos, fondo REC/destructivo, nivel 4 heatmap |
-| `--japt-color-danger-text` | `#EF4444` | Texto pequeño de error/alerta sobre `#0C0C0E` / `#141417` (~5.4:1 WCAG AA) |
+| `--text-muted` | `#71717A` | Footers y etiquetas auxiliares |
+| `--accent-crimson` | `#DC2626` | **Marca:** rombo `◆`, punto `JAPT.`, `//`, tab activa, pico heatmap. **Semántico crítico:** REC, Error Boundary, destructivo |
+| `--text-on-danger` | `#FFFFFF` | Texto sobre botones destructivos o `DETENER GRABACIÓN` (`4.83:1` WCAG AA) |
+| `--japt-color-danger-text` | `#EF4444` | Texto pequeño de error/alerta sobre `#0C0C0E` (`5.19:1`) / Surface 2 (`4.51:1`) |
 
 ### Modo Claro (Docs, PDFs & Apps Light Mode)
 
@@ -35,19 +37,22 @@
 | `--text-secondary` | `#52525B` | Texto secundario y metadatos |
 | `--japt-color-danger-text` | `#B91C1C` | Texto pequeño de error/alerta sobre `#F4F4F5` / `#FFFFFF` (~6.0:1 WCAG AA) |
 
-### Pares de Contraste Permitidos (WCAG AA — Validado automáticamente en CI)
+### Pares de Contraste Permitidos (WCAG 2.1 AA + 1.4.11 — Validado en CI)
 
-| Par | Ratio aprox. | Estado |
+| Par | Ratio exacto | Estado |
 | :--- | :--- | :--- |
-| `#F4F4F5` sobre `#0C0C0E` | `18.1:1` | AAA — Texto principal (Dark) |
-| `#A1A1AA` sobre `#0C0C0E` | `7.5:1` | AAA — Metadatos y texto secundario (Dark) |
-| `#EF4444` sobre `#0C0C0E` | `5.4:1` | AA — Texto pequeño de error/alerta (Dark) |
-| `#0C0C0E` sobre `#F4F4F5` | `18.1:1` | AAA — Texto principal (Light) |
-| `#52525B` sobre `#F4F4F5` | `7.0:1` | AAA — Metadatos y texto secundario (`--text-secondary` en Light) |
-| `#B91C1C` sobre `#F4F4F5` | `6.0:1` | AA — Texto pequeño de error/alerta (Light) |
-| `#DC2626` sobre `#0C0C0E` / `#F4F4F5` | `4.3:1` | **Solo gráficos**, bordes, rombo `◆`, prefijos `//` o texto grande (`≥ 18px` / `14px bold`) |
-| `#71717A` sobre `#F4F4F5` | `4.4:1` | **Evitar en texto `<18px`** (Falla AA en Light) |
+| `#F4F4F5` sobre `#0C0C0E` | `17.78:1` | AAA — Texto principal (Dark) |
+| `#A1A1AA` sobre `#0C0C0E` | `7.63:1` | AAA — Metadatos y texto secundario (Dark) |
+| `#EF4444` sobre `#0C0C0E` | `5.19:1` | AA — Texto pequeño de error/alerta (Dark; `4.51:1` en Surface 2) |
+| `#0C0C0E` sobre `#F4F4F5` | `17.78:1` | AAA — Texto principal (Light) |
+| `#52525B` sobre `#F4F4F5` | `7.03:1` | AAA — Metadatos y texto secundario (`--text-secondary` en Light) |
+| `#B91C1C` sobre `#F4F4F5` | `5.89:1` | AA — Texto pequeño de error/alerta (Light) |
+| `#FFFFFF` sobre `#DC2626` | `4.83:1` | AA — `--text-on-danger` en botón `DETENER GRABACIÓN` / destructivo |
+| `#71717A` sobre `#1C1C20` / `#E4E4E7` | `3.51:1` / `3.81:1` | WCAG 1.4.11 — `--border-control` para bordes interactivos de inputs |
+| `#DC2626` sobre `#0C0C0E` / `#F4F4F5` | `4.05:1` / `4.39:1` | **Solo gráficos**, bordes, rombo `◆`, prefijos `//` o pico heatmap |
 | `#A1A1AA` sobre `#F4F4F5` | `2.35:1` | **Prohibido en Light** — Solo válido en Dark Mode; nunca heredar en `[data-theme="light"]` |
+
+> **Regla de Voz Bilingüe:** telemetría y metadatos técnicos en **inglés** (`EN`, uppercase, `JetBrains Mono`: `OK //`, `SYNC 64%`, `STATE // LOADING`); interfaz, títulos y acciones humanas en **español** (`ES`, `Inter` / `Space Grotesk`).
 
 > **Regla Android / Wear OS:** desactivar el tintado dinámico de Material You (`system_accent1_*`) en apps y widgets para preservar la identidad monocromática + carmesí quirúrgico.
 
@@ -139,7 +144,7 @@ Todo producto propio con identidad independiente debe construirse con las mismas
 
 - **Curva única:** `cubic-bezier(0.22, 1, 0.36, 1)` (mecánica, cero rebote elástico ni sobreimpulso `scale(1.06)`).
 - **Duraciones (`motion.duration`):** `instant: 100ms` (hover bordes/links) · `fast: 150ms` (botones/tabs/tooltips) · `normal: 250ms` (modales/paneles/rotación `90°`) · `slow: 400ms` (cambios de tema/vista) · `skeleton: 1400ms` (pulso mecánico alterno) · `signature: 1650ms` (entrada de 3 fases).
-- **Firma de entrada:** `01 // SPINE` (`0–550ms`) → `02 // J + P` (`520–1100ms`) → `03 // AI CORE` (`1100–1650ms`, escala estrictamente monotónica `scale(0.45) → scale(1)`).
+- **Firma de entrada:** `01 // SPINE` (`0–550ms`) → `02 // J + P` (`520–1100ms`) → `03 // AI CORE` (`1100–1650ms`, escala estrictamente monotónica `scale(0.45) → scale(1)`). Usar `1650ms` **únicamente en cold start, About o Hero web**; en navegación recurrente o micro-capturas mostrar el isotipo ensamblado o una variante compacta (`≤ 350ms`).
 - **Hover / Reloj:** estructura fija; únicamente el rombo carmesí gira `90°` de forma mecánica (`250ms`).
 - **AI Thinking / Inferencia:** estructura del isotipo inmóvil; únicamente el rombo central `#DC2626` ejecuta un pulso rítmico contenido.
 - **Reduced Motion (Accesibilidad):**
@@ -172,10 +177,10 @@ Todo producto propio con identidad independiente debe construirse con las mismas
 
 ## 9. Consumo Nativo (Android / Wear OS) y Generador de Tokens
 
-> **Regla de fuente única de verdad:** Nunca editar `tokens/tokens.css`, `tokens/android/JaptTokens.kt`, `tokens/wear/JaptWearTokens.kt` ni `tokens/android/japt_colors.xml` manualmente; modificar `tokens/tokens.json` y ejecutar `npm run build:tokens`.
+> **Regla de fuente única de verdad:** Nunca editar `tokens/tokens.css`, `tokens/android/JaptTokens.kt`, `tokens/wear/JaptWearTokens.kt`, `tokens/android/values/japt_colors.xml` ni `tokens/android/values-night/japt_colors.xml` manualmente; modificar `tokens/tokens.json` y ejecutar `npm run build:tokens`.
 
 - **Generar todas las plataformas:** `npm run build:tokens` (Node.js ≥ 18 nativo, cero dependencias externas).
-- **Validar paridad en CI / local:** `npm run check:tokens` (falla con exit code `1` si alguna salida está desfasada).
+- **Validar paridad, WCAG AA/1.4.11, SemVer y CSS vars:** `npm run check:tokens` (falla con exit code `1` ante cualquier desfase).
 - **Android Jetpack Compose:** importar `dev.japt.designsystem.tokens.*` desde [`tokens/android/JaptTokens.kt`](tokens/android/JaptTokens.kt) (`JaptColors`, `JaptDarkColorScheme`, `JaptLightColorScheme` con `dynamicColor = false`, `JaptRadii`, `JaptSpace`, `JaptMotion`, `JaptTypography`).
-- **Android Views / Glance Widgets:** copiar [`tokens/android/japt_colors.xml`](tokens/android/japt_colors.xml) en `res/values/`.
+- **Android Views / Glance Widgets:** copiar `tokens/android/values/japt_colors.xml` y `tokens/android/values-night/japt_colors.xml` a `res/values/` y `res/values-night/` para cambio automático Dark/Light.
 - **Wear OS Compose:** importar `dev.japt.designsystem.wear.JaptWearTokens` desde [`tokens/wear/JaptWearTokens.kt`](tokens/wear/JaptWearTokens.kt) (True AMOLED `#000000`, AOD, `CircularSafeZoneRatio = 0.61f` y `isReducedMotionEnabled(context)`).

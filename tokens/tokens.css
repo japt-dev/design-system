@@ -1,4 +1,4 @@
-/* AUTO-GENERATED FROM tokens/tokens.json (v1.3.1) — DO NOT EDIT MANUALLY. */
+/* AUTO-GENERATED FROM tokens/tokens.json (v1.4.0) — DO NOT EDIT MANUALLY. */
 :root {
   /* Color — Dark Mode (Principal) */
   --bg-amoled: #000000;
@@ -7,10 +7,12 @@
   --bg-surface-2: #1C1C20;
   --bg-lockstar: rgba(12, 12, 14, 0.92);
   --border-grid: #27272A;
+  --border-control: #71717A;
   --text-primary: #F4F4F5;
   --text-secondary: #A1A1AA;
   --text-muted: #71717A;
   --accent-crimson: #DC2626;
+  --text-on-danger: #FFFFFF;
   --btn-primary-bg: #F4F4F5;
   --btn-primary-fg: #0C0C0E;
 
@@ -97,6 +99,7 @@
   --bg-surface-1: #FFFFFF;
   --bg-surface-2: #E4E4E7;
   --border-grid: #D4D4D8;
+  --border-control: #71717A;
   --text-primary: #0C0C0E;
   --text-secondary: #52525B;
   --text-muted: #71717A;

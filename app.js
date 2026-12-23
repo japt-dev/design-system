@@ -108,7 +108,7 @@
       filename: "AGENTS.md",
       mime: "text/markdown",
       content: `## Design System (JAPT. Standard)
-- Source of truth: \`DESIGN.md\` and \`tokens/tokens.json\` from \`japt-dev/design-system\` (v1.3.1).
+- Source of truth: \`DESIGN.md\` and \`tokens/tokens.json\` from \`japt-dev/design-system\` (v1.4.0).
 - Token pipeline: Never edit \`tokens.css\`, \`JaptTokens.kt\`, \`JaptWearTokens.kt\`, or \`japt_colors.xml\` manually; modify \`tokens/tokens.json\` and run \`npm run build:tokens\`.
 - Strictly monochrome surfaces (\`#0C0C0E\` / \`#141417\` / \`#1C1C20\`; \`#000000\` on Wear OS) with \`1px\`/\`1dp\` \`#27272A\` borders and \`0–4px\` radii.
 - Crimson \`#DC2626\` is limited to 5–10% (diamond core, \`JAPT.\` period, \`//\` prefixes, recording/destructive states, heatmap peak). Use \`#EF4444\` (dark) / \`#B91C1C\` (light) for small error text.
@@ -121,7 +121,7 @@
       filename: "tokens.css",
       url: "./tokens/tokens.css",
       mime: "text/css",
-      content: `/* AUTO-GENERATED FROM tokens/tokens.json (v1.3.1) — DO NOT EDIT MANUALLY. */`
+      content: `/* AUTO-GENERATED FROM tokens/tokens.json (v1.4.0) — DO NOT EDIT MANUALLY. */`
     },
     json: {
       filename: "tokens.json",
@@ -137,19 +137,19 @@
       filename: "JaptTokens.kt",
       url: "./tokens/android/JaptTokens.kt",
       mime: "text/plain",
-      content: `// AUTO-GENERATED FROM tokens/tokens.json (v1.3.1) — DO NOT EDIT MANUALLY.\npackage dev.japt.designsystem.tokens`
+      content: `// AUTO-GENERATED FROM tokens/tokens.json (v1.4.0) — DO NOT EDIT MANUALLY.\npackage dev.japt.designsystem.tokens`
     },
     ktWear: {
       filename: "JaptWearTokens.kt",
       url: "./tokens/wear/JaptWearTokens.kt",
       mime: "text/plain",
-      content: `// AUTO-GENERATED FROM tokens/tokens.json (v1.3.1) — DO NOT EDIT MANUALLY.\npackage dev.japt.designsystem.wear`
+      content: `// AUTO-GENERATED FROM tokens/tokens.json (v1.4.0) — DO NOT EDIT MANUALLY.\npackage dev.japt.designsystem.wear`
     },
     design: {
       filename: "DESIGN.md",
       url: "./DESIGN.md",
       mime: "text/markdown",
-      content: `# DESIGN.md — JAPT. Personal Brand & Multiplatform UI System (v1.3.1)`
+      content: `# DESIGN.md — JAPT. Personal Brand & Multiplatform UI System (v1.4.0)`
     }
   };
 
@@ -304,6 +304,19 @@
       recLabel.textContent = next ? "DETENER GRABACIÓN" : "INICIAR CAPTURA";
     });
   }
+
+  /* Section 04 Sub-tabs */
+  const s04Tabs = document.querySelectorAll("[data-s04-tab]");
+  const s04Panels = document.querySelectorAll("[data-s04-panel]");
+  s04Tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const target = tab.getAttribute("data-s04-tab");
+      s04Tabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+      s04Panels.forEach((p) => {
+        p.hidden = p.getAttribute("data-s04-panel") !== target;
+      });
+    });
+  });
 
   /* Toast demo button */
   const toastDemoBtn = document.getElementById("toast-demo-btn");

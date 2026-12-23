@@ -6,9 +6,6 @@
   <title>JAPT. // Design System — Ingeniería Industrial Suiza Minimalista</title>
   <meta name="description" content="Sistema visual multiplataforma de Jorge Pulido (japt.dev): tokens de color, tipografía técnica, geometría mecánica, iconografía de japt-watch y FrameDate, y movimiento." />
   <link rel="icon" type="image/svg+xml" href="./assets/svg/jp-eje-compartido.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./tokens/tokens.css" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -27,7 +24,7 @@
           <polygon class="jp-diamond" points="50,43.58 58.42,52 50,60.42 41.58,52" fill="#DC2626" />
         </svg>
         <span class="brand-wordmark">JAPT<span class="crimson">.</span></span>
-        <span class="brand-divider"><span class="crimson">//</span> DESIGN SYSTEM v1.3.1</span>
+        <span class="brand-divider"><span class="crimson">//</span> DESIGN SYSTEM v1.4.0</span>
       </a>
 
       <nav class="site-nav" aria-label="Secciones del sistema">
@@ -76,7 +73,7 @@
         <div class="hero-stage">
           <div class="stage-canvas">
             <div class="stage-meta-top">
-              <span>01 // JP EJE COMPARTIDO</span>
+              <span>ISO-01 // JP EJE COMPARTIDO</span>
               <span id="stage-state-label">STATE: ENTRANCE</span>
             </div>
 
@@ -188,8 +185,9 @@
       <div class="callout-bar">
         <span class="diamond-bullet" aria-hidden="true"></span>
         <span>
-          <strong>Regla Android / Wear OS:</strong> desactivar el tintado dinámico de Material You (<code>system_accent1_*</code>) en apps y widgets.
-          Mantener <code>@pulido.dev</code> únicamente como handle social personal.
+          <strong>Regla Android / Wear OS:</strong> desactivar Material You (<code>dynamicColor = false</code>).
+          <strong>Voz Bilingüe:</strong> telemetría y metadatos técnicos en inglés (<code>EN</code>, uppercase, <code>JetBrains Mono</code>: <code>OK //</code>, <code>SYNC 64%</code>); interfaz y acciones humanas en español (<code>ES</code>, <code>Inter</code> / <code>Space Grotesk</code>).
+          <strong>Carmesí #DC2626:</strong> de Marca (rombo <code>◆</code>, punto, <code>//</code>, tab activa, pico heatmap) vs. Semántico Crítico (REC, Error Boundary, destructivo).
         </span>
       </div>
     </section>
@@ -247,51 +245,57 @@
           <tbody>
             <tr>
               <td class="font-mono">#F4F4F5 sobre #0C0C0E</td>
-              <td class="font-mono tnum">18.1:1</td>
+              <td class="font-mono tnum">17.78:1</td>
               <td class="font-mono">--text-primary (Dark)</td>
               <td>WCAG AAA — Títulos y texto principal en Dark Mode.</td>
             </tr>
             <tr>
               <td class="font-mono">#A1A1AA sobre #0C0C0E</td>
-              <td class="font-mono tnum">7.5:1</td>
+              <td class="font-mono tnum">7.63:1</td>
               <td class="font-mono">--text-secondary (Dark)</td>
               <td>WCAG AAA — Metadatos, etiquetas y descripciones (Dark).</td>
             </tr>
             <tr>
               <td class="font-mono">#EF4444 sobre #0C0C0E</td>
-              <td class="font-mono tnum">5.4:1</td>
+              <td class="font-mono tnum">5.19:1</td>
               <td class="font-mono">--japt-color-danger-text (Dark)</td>
-              <td>WCAG AA — Texto pequeño de error/alerta en modo oscuro.</td>
+              <td>WCAG AA — Texto pequeño de error/alerta (4.51:1 en Surface 2).</td>
             </tr>
             <tr>
               <td class="font-mono">#0C0C0E sobre #F4F4F5</td>
-              <td class="font-mono tnum">18.1:1</td>
+              <td class="font-mono tnum">17.78:1</td>
               <td class="font-mono">--text-primary (Light)</td>
               <td>WCAG AAA — Títulos y texto principal en Light Mode.</td>
             </tr>
             <tr>
               <td class="font-mono">#52525B sobre #F4F4F5</td>
-              <td class="font-mono tnum">7.0:1</td>
+              <td class="font-mono tnum">7.03:1</td>
               <td class="font-mono">--text-secondary (Light)</td>
               <td>WCAG AAA — Metadatos, etiquetas y descripciones (Light).</td>
             </tr>
             <tr>
               <td class="font-mono">#B91C1C sobre #F4F4F5</td>
-              <td class="font-mono tnum">6.0:1</td>
+              <td class="font-mono tnum">5.89:1</td>
               <td class="font-mono">--japt-color-danger-text (Light)</td>
               <td>WCAG AA — Texto pequeño de error/alerta en modo claro.</td>
             </tr>
             <tr>
-              <td class="font-mono">#DC2626 sobre #0C0C0E / #F4F4F5</td>
-              <td class="font-mono tnum">4.3:1</td>
-              <td class="font-mono">--accent-crimson</td>
-              <td><strong>Solo gráficos:</strong> rombo <code>◆</code>, punto <code>JAPT.</code>, <code>//</code>, bordes activos, pico heatmap o fondo REC.</td>
+              <td class="font-mono">#FFFFFF sobre #DC2626</td>
+              <td class="font-mono tnum">4.83:1</td>
+              <td class="font-mono">--text-on-danger</td>
+              <td>WCAG AA — Texto sobre botones destructivos o <code>DETENER GRABACIÓN</code>.</td>
             </tr>
             <tr>
-              <td class="font-mono">#71717A sobre #F4F4F5</td>
-              <td class="font-mono tnum">4.4:1</td>
-              <td class="font-mono danger-text">Evitar en texto &lt;18px</td>
-              <td>Falla AA en texto normal sobre Light Canvas.</td>
+              <td class="font-mono">#71717A sobre #1C1C20 / #E4E4E7</td>
+              <td class="font-mono tnum">3.51:1 / 3.81:1</td>
+              <td class="font-mono">--border-control</td>
+              <td>WCAG 1.4.11 (≥3:1) — Borde interactivo de inputs y controles (separado de <code>--border-grid</code>).</td>
+            </tr>
+            <tr>
+              <td class="font-mono">#DC2626 sobre #0C0C0E / #F4F4F5</td>
+              <td class="font-mono tnum">4.05:1 / 4.39:1</td>
+              <td class="font-mono">--accent-crimson</td>
+              <td><strong>Solo gráficos:</strong> rombo <code>◆</code>, punto <code>JAPT.</code>, <code>//</code>, bordes activos o pico heatmap.</td>
             </tr>
             <tr>
               <td class="font-mono">#A1A1AA sobre #F4F4F5</td>
@@ -409,13 +413,22 @@
     <section id="geometria" class="spec-section">
       <div class="section-header">
         <div>
-          <p class="section-kicker">04 <span class="crimson">//</span> GEOMETRÍA &amp; REGLAS DE INTERFAZ</p>
-          <h2 class="section-title">Radios mecánicos y controles monocromáticos</h2>
+          <p class="section-kicker">04 <span class="crimson">//</span> GEOMETRÍA, COMPONENTES &amp; PATRONES</p>
+          <h2 class="section-title">Controles, estados, retícula y contexto</h2>
         </div>
         <p class="section-desc">
-          Los botones primarios son siempre monocromáticos. El rojo carmesí se reserva exclusivamente para detener grabación, alertas o acciones destructivas.
+          Botones primarios siempre monocromáticos. Carmesí <code>#DC2626</code> separado entre <strong>Marca</strong> (rombo, <code>//</code>, tab activa) y <strong>Semántico Crítico</strong> (REC con texto <code>#FFFFFF</code>, Error Boundary, destructivo).
         </p>
       </div>
+
+      <div class="section-subtabs" role="tablist" aria-label="Subsecciones de geometría y componentes">
+        <button class="subtab-btn" role="tab" type="button" aria-selected="true" data-s04-tab="controls">01 Controles &amp; Foco</button>
+        <button class="subtab-btn" role="tab" type="button" aria-selected="false" data-s04-tab="states">02 Estados de Sistema</button>
+        <button class="subtab-btn" role="tab" type="button" aria-selected="false" data-s04-tab="layout">03 Retícula, Espaciado &amp; Capas</button>
+        <button class="subtab-btn" role="tab" type="button" aria-selected="false" data-s04-tab="apps">04 En Contexto (Apps)</button>
+      </div>
+
+      <div class="subtab-panel" data-s04-panel="controls">
 
       <div class="radius-grid">
         <div class="radius-card">
@@ -538,9 +551,11 @@
           </div>
         </div>
       </div>
+      </div>
 
-      <!-- Estados de Sistema: Empty · Skeleton · Error Boundary -->
-      <div class="color-group-bar" style="border-top: 1px solid var(--border-grid);">
+      <!-- Subtab 02: Estados de Sistema -->
+      <div class="subtab-panel" data-s04-panel="states" hidden>
+      <div class="color-group-bar">
         <span>ESTADOS DE SISTEMA <span class="crimson">//</span> EMPTY · SKELETON · ERROR BOUNDARY</span>
         <button id="skeleton-toggle" class="btn btn-secondary btn-mono" type="button" aria-pressed="true">Simular carga: ON</button>
       </div>
@@ -599,6 +614,97 @@
             <div class="btn-row">
               <button id="error-retry-btn" class="btn btn-primary" type="button">Reintentar</button>
               <button id="error-copy-btn" class="btn btn-secondary btn-mono" type="button">Copiar log</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <!-- Subtab 03: Retícula, Espaciado & Capas -->
+      <div class="subtab-panel" data-s04-panel="layout" hidden>
+        <div class="grid-2">
+          <div class="cell" style="border-bottom: none;">
+            <p class="section-kicker">SPACE <span class="crimson">//</span> ESCALA BASE 4PX / 4DP</p>
+            <p class="cell-text">Escala estricta de <code>0</code> a <code>96px</code> definida en <code>tokens.json</code> para eliminar márgenes arbitrarios.</p>
+            <div class="space-list">
+              <div class="space-row"><span>--space-1</span><span class="tnum secondary">4px</span><div class="space-bar" style="width: 4px;"></div></div>
+              <div class="space-row"><span>--space-2</span><span class="tnum secondary">8px</span><div class="space-bar" style="width: 8px;"></div></div>
+              <div class="space-row"><span>--space-3</span><span class="tnum secondary">12px</span><div class="space-bar" style="width: 12px;"></div></div>
+              <div class="space-row"><span>--space-4</span><span class="tnum secondary">16px</span><div class="space-bar" style="width: 16px;"></div></div>
+              <div class="space-row"><span>--space-6</span><span class="tnum secondary">24px</span><div class="space-bar" style="width: 24px;"></div></div>
+              <div class="space-row"><span>--space-8</span><span class="tnum secondary">32px</span><div class="space-bar" style="width: 32px;"></div></div>
+              <div class="space-row"><span>--space-12</span><span class="tnum secondary">48px</span><div class="space-bar" style="width: 48px;"></div></div>
+              <div class="space-row"><span>--space-16</span><span class="tnum secondary">64px</span><div class="space-bar" style="width: 64px;"></div></div>
+              <div class="space-row"><span>--space-24</span><span class="tnum secondary">96px</span><div class="space-bar" style="width: 96px;"></div></div>
+            </div>
+          </div>
+          <div class="cell" style="border-bottom: none;">
+            <p class="section-kicker">GRID &amp; Z-INDEX <span class="crimson">//</span> 12 COL DESKTOP · 4 COL MÓVIL</p>
+            <p class="cell-text">Contenedor máximo <code>1280px</code> con bordes estructurales <code>1px</code> (<code>--border-grid</code>) y jerarquía de capas explícita.</p>
+            <div class="grid-columns-demo" aria-label="Retícula de 12 columnas">
+              <div class="grid-col-bar">01</div><div class="grid-col-bar">02</div><div class="grid-col-bar">03</div><div class="grid-col-bar">04</div>
+              <div class="grid-col-bar">05</div><div class="grid-col-bar">06</div><div class="grid-col-bar">07</div><div class="grid-col-bar">08</div>
+              <div class="grid-col-bar">09</div><div class="grid-col-bar">10</div><div class="grid-col-bar">11</div><div class="grid-col-bar">12</div>
+            </div>
+            <div class="spec-table-wrap" style="margin-top: 18px; border: 1px solid var(--border-grid);">
+              <table class="spec-table">
+                <thead><tr><th>Token</th><th>Valor</th><th>Capa</th></tr></thead>
+                <tbody>
+                  <tr><td class="font-mono">--z-base</td><td class="font-mono tnum">0</td><td>Contenido y retícula base</td></tr>
+                  <tr><td class="font-mono">--z-sticky</td><td class="font-mono tnum">100</td><td>Header fijo y barras</td></tr>
+                  <tr><td class="font-mono">--z-dropdown</td><td class="font-mono tnum">200</td><td>Menús y popovers</td></tr>
+                  <tr><td class="font-mono">--z-overlay</td><td class="font-mono tnum">300</td><td>Backdrops de diálogo</td></tr>
+                  <tr><td class="font-mono">--z-modal</td><td class="font-mono tnum">400</td><td>Visores y diálogos</td></tr>
+                  <tr><td class="font-mono">--z-toast</td><td class="font-mono tnum">500</td><td>Notificaciones y feedback</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtab 04: En Contexto (Apps del ecosistema) -->
+      <div class="subtab-panel" data-s04-panel="apps" hidden>
+        <div class="system-states-grid">
+          <div class="system-state-cell">
+            <div class="app-mock">
+              <div class="app-mock-bar">
+                <span>MOEBIUS MIND <span class="crimson">//</span> CAPTURE</span>
+                <span class="danger-text">● REC</span>
+              </div>
+              <div class="app-mock-body">
+                <div class="font-heading" style="font-size: 20px;">Nota de voz rápida</div>
+                <div class="font-mono tnum" style="font-size: 26px;">00:14<span class="crimson">.</span>82</div>
+                <div class="japt-hairline-track"><div class="japt-hairline-bar" style="width: 48%;"></div></div>
+                <div class="font-mono secondary" style="font-size: 10.5px;">WHISPER OFFLINE · BY JAPT<span class="crimson">.</span>DEV</div>
+              </div>
+            </div>
+          </div>
+          <div class="system-state-cell">
+            <div class="app-mock">
+              <div class="app-mock-bar">
+                <span>FRAMEDATE <span class="crimson">//</span> STAMP</span>
+                <span>EXIF OK</span>
+              </div>
+              <div class="app-mock-body">
+                <div class="font-heading" style="font-size: 20px;">2026-12-22 23:45</div>
+                <div class="font-mono secondary" style="font-size: 11px;">32.57° N · 116.62° W · TECATE</div>
+                <div class="semantic-badges"><span class="semantic-badge"><span class="crimson">OK //</span> 100% CALIDAD</span></div>
+                <div class="font-mono secondary" style="font-size: 10.5px;">VIEWFINDER · BY JAPT<span class="crimson">.</span>DEV</div>
+              </div>
+            </div>
+          </div>
+          <div class="system-state-cell">
+            <div class="app-mock app-mock--amoled">
+              <div class="app-mock-bar" style="border-color: #27272A;">
+                <span>JAPT<span class="crimson">.</span> // WATCH</span>
+                <span style="color: #A1A1AA;">AMOLED</span>
+              </div>
+              <div class="app-mock-body" style="align-items: center; text-align: center; justify-content: center;">
+                <div class="font-heading tnum" style="font-size: 40px; line-height: 1;">23<span class="crimson">:</span>45</div>
+                <div class="font-mono" style="font-size: 11px; color: #A1A1AA;">MAR 22 DIC · 21°C CLEAR</div>
+                <div class="font-mono" style="font-size: 10px; color: #71717A;">BAT 84% · AOD #52525B</div>
+              </div>
             </div>
           </div>
         </div>
@@ -784,6 +890,97 @@
           </div>
         </div>
       </div>
+      </div>
+
+      <!-- Subtab 03: Retícula, Espaciado & Capas -->
+      <div class="subtab-panel" data-s04-panel="layout" hidden>
+        <div class="grid-2">
+          <div class="cell" style="border-bottom: none;">
+            <p class="section-kicker">SPACE <span class="crimson">//</span> ESCALA BASE 4PX / 4DP</p>
+            <p class="cell-text">Escala estricta de <code>0</code> a <code>96px</code> definida en <code>tokens.json</code> para eliminar márgenes arbitrarios.</p>
+            <div class="space-list">
+              <div class="space-row"><span>--space-1</span><span class="tnum secondary">4px</span><div class="space-bar" style="width: 4px;"></div></div>
+              <div class="space-row"><span>--space-2</span><span class="tnum secondary">8px</span><div class="space-bar" style="width: 8px;"></div></div>
+              <div class="space-row"><span>--space-3</span><span class="tnum secondary">12px</span><div class="space-bar" style="width: 12px;"></div></div>
+              <div class="space-row"><span>--space-4</span><span class="tnum secondary">16px</span><div class="space-bar" style="width: 16px;"></div></div>
+              <div class="space-row"><span>--space-6</span><span class="tnum secondary">24px</span><div class="space-bar" style="width: 24px;"></div></div>
+              <div class="space-row"><span>--space-8</span><span class="tnum secondary">32px</span><div class="space-bar" style="width: 32px;"></div></div>
+              <div class="space-row"><span>--space-12</span><span class="tnum secondary">48px</span><div class="space-bar" style="width: 48px;"></div></div>
+              <div class="space-row"><span>--space-16</span><span class="tnum secondary">64px</span><div class="space-bar" style="width: 64px;"></div></div>
+              <div class="space-row"><span>--space-24</span><span class="tnum secondary">96px</span><div class="space-bar" style="width: 96px;"></div></div>
+            </div>
+          </div>
+          <div class="cell" style="border-bottom: none;">
+            <p class="section-kicker">GRID &amp; Z-INDEX <span class="crimson">//</span> 12 COL DESKTOP · 4 COL MÓVIL</p>
+            <p class="cell-text">Contenedor máximo <code>1280px</code> con bordes estructurales <code>1px</code> (<code>--border-grid</code>) y jerarquía de capas explícita.</p>
+            <div class="grid-columns-demo" aria-label="Retícula de 12 columnas">
+              <div class="grid-col-bar">01</div><div class="grid-col-bar">02</div><div class="grid-col-bar">03</div><div class="grid-col-bar">04</div>
+              <div class="grid-col-bar">05</div><div class="grid-col-bar">06</div><div class="grid-col-bar">07</div><div class="grid-col-bar">08</div>
+              <div class="grid-col-bar">09</div><div class="grid-col-bar">10</div><div class="grid-col-bar">11</div><div class="grid-col-bar">12</div>
+            </div>
+            <div class="spec-table-wrap" style="margin-top: 18px; border: 1px solid var(--border-grid);">
+              <table class="spec-table">
+                <thead><tr><th>Token</th><th>Valor</th><th>Capa</th></tr></thead>
+                <tbody>
+                  <tr><td class="font-mono">--z-base</td><td class="font-mono tnum">0</td><td>Contenido y retícula base</td></tr>
+                  <tr><td class="font-mono">--z-sticky</td><td class="font-mono tnum">100</td><td>Header fijo y barras</td></tr>
+                  <tr><td class="font-mono">--z-dropdown</td><td class="font-mono tnum">200</td><td>Menús y popovers</td></tr>
+                  <tr><td class="font-mono">--z-overlay</td><td class="font-mono tnum">300</td><td>Backdrops de diálogo</td></tr>
+                  <tr><td class="font-mono">--z-modal</td><td class="font-mono tnum">400</td><td>Visores y diálogos</td></tr>
+                  <tr><td class="font-mono">--z-toast</td><td class="font-mono tnum">500</td><td>Notificaciones y feedback</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtab 04: En Contexto (Apps del ecosistema) -->
+      <div class="subtab-panel" data-s04-panel="apps" hidden>
+        <div class="system-states-grid">
+          <div class="system-state-cell">
+            <div class="app-mock">
+              <div class="app-mock-bar">
+                <span>MOEBIUS MIND <span class="crimson">//</span> CAPTURE</span>
+                <span class="danger-text">● REC</span>
+              </div>
+              <div class="app-mock-body">
+                <div class="font-heading" style="font-size: 20px;">Nota de voz rápida</div>
+                <div class="font-mono tnum" style="font-size: 26px;">00:14<span class="crimson">.</span>82</div>
+                <div class="japt-hairline-track"><div class="japt-hairline-bar" style="width: 48%;"></div></div>
+                <div class="font-mono secondary" style="font-size: 10.5px;">WHISPER OFFLINE · BY JAPT<span class="crimson">.</span>DEV</div>
+              </div>
+            </div>
+          </div>
+          <div class="system-state-cell">
+            <div class="app-mock">
+              <div class="app-mock-bar">
+                <span>FRAMEDATE <span class="crimson">//</span> STAMP</span>
+                <span>EXIF OK</span>
+              </div>
+              <div class="app-mock-body">
+                <div class="font-heading" style="font-size: 20px;">2026-12-22 23:45</div>
+                <div class="font-mono secondary" style="font-size: 11px;">32.57° N · 116.62° W · TECATE</div>
+                <div class="semantic-badges"><span class="semantic-badge"><span class="crimson">OK //</span> 100% CALIDAD</span></div>
+                <div class="font-mono secondary" style="font-size: 10.5px;">VIEWFINDER · BY JAPT<span class="crimson">.</span>DEV</div>
+              </div>
+            </div>
+          </div>
+          <div class="system-state-cell">
+            <div class="app-mock app-mock--amoled">
+              <div class="app-mock-bar" style="border-color: #27272A;">
+                <span>JAPT<span class="crimson">.</span> // WATCH</span>
+                <span style="color: #A1A1AA;">AMOLED</span>
+              </div>
+              <div class="app-mock-body" style="align-items: center; text-align: center; justify-content: center;">
+                <div class="font-heading tnum" style="font-size: 40px; line-height: 1;">23<span class="crimson">:</span>45</div>
+                <div class="font-mono" style="font-size: 11px; color: #A1A1AA;">MAR 22 DIC · 21°C CLEAR</div>
+                <div class="font-mono" style="font-size: 10px; color: #71717A;">BAT 84% · AOD #52525B</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- 06 // MOVIMIENTO & ESTADOS DE IA -->
@@ -842,8 +1039,8 @@
       <div class="callout-bar">
         <span class="diamond-bullet" aria-hidden="true"></span>
         <span>
-          <strong>Duraciones:</strong> <code>instant 100ms</code> · <code>fast 150ms</code> · <code>normal 250ms</code> · <code>slow 400ms</code> · <code>skeleton 1400ms</code> · <code>signature 1650ms</code>.
-          <strong>Reduced Motion:</strong> en Web usar <code>prefers-reduced-motion: reduce</code> (estado final inmediato); en Android/Wear OS respetar <code>Settings.Global.ANIMATOR_DURATION_SCALE == 0f</code> y sustituir el pulso AI Thinking por un indicador estático.
+          <strong>Duraciones:</strong> <code>instant 100ms</code> · <code>fast 150ms</code> · <code>normal 250ms</code> · <code>slow 400ms</code> · <code>skeleton 1400ms</code> · <code>signature 1650ms</code> (usar <code>1650ms</code> solo en <em>cold start</em>, About o Hero web; en navegación recurrente usar isotipo ensamblado o variante <code>≤ 350ms</code>).
+          <strong>Reduced Motion:</strong> en Web usar <code>prefers-reduced-motion: reduce</code>; en Android/Wear OS respetar <code>ANIMATOR_DURATION_SCALE == 0f</code>.
         </span>
       </div>
     </section>
@@ -933,12 +1130,14 @@
 
     <footer class="site-footer">
       <div>
-        <strong>JAPT<span class="crimson">.</span></strong> // DESIGN SYSTEM v1.3.1 — BY JAPT<span class="crimson">.</span>DEV (<a href="https://japt.dev" target="_blank" rel="noopener noreferrer" style="color: inherit;">@pulido.dev</a>)
+        <strong>JAPT<span class="crimson">.</span></strong> // DESIGN SYSTEM v1.4.0 — BY <a href="https://japt.dev" target="_blank" rel="noopener noreferrer" style="color: inherit;">JAPT<span class="crimson">.</span>DEV</a>
       </div>
       <div class="footer-links">
         <button type="button" class="footer-link-btn" data-doc-viewer="design">DESIGN.md</button>
         <button type="button" class="footer-link-btn" data-doc-viewer="css">tokens.css</button>
         <button type="button" class="footer-link-btn" data-doc-viewer="json">tokens.json</button>
+        <button type="button" class="footer-link-btn" data-doc-viewer="ktAndroid">JaptTokens.kt</button>
+        <button type="button" class="footer-link-btn" data-doc-viewer="ktWear">JaptWearTokens.kt</button>
         <a href="https://github.com/japt-dev/design-system" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
     </footer>

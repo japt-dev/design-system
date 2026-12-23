@@ -1,4 +1,4 @@
-// AUTO-GENERATED FROM tokens/tokens.json (v1.3.1) — DO NOT EDIT MANUALLY.
+// AUTO-GENERATED FROM tokens/tokens.json (v1.4.0) — DO NOT EDIT MANUALLY.
 package dev.japt.designsystem.wear
 
 import android.content.Context
@@ -9,7 +9,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /**
- * JAPT. Wear OS Compose Tokens (v1.3.1)
+ * JAPT. Wear OS Compose Tokens (v1.4.0)
  * Mandatory True AMOLED #000000 canvas + Low-Power AOD palette.
  */
 object JaptWearTokens {

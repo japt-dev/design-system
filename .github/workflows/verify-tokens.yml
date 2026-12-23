@@ -18,7 +18,10 @@ jobs:
         with:
           node-version: 20
 
-      - name: Check generated tokens parity
+      - name: Check generator syntax
+        run: node --check scripts/build-tokens.mjs
+
+      - name: Check generated tokens parity, WCAG AA, SemVer & CSS vars
         run: npm run check:tokens
 
       - name: Check app.js syntax

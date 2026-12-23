@@ -1,8 +1,11 @@
 {
   "name": "@japt/design-system",
-  "version": "1.3.1",
+  "version": "1.4.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "build:tokens": "node scripts/build-tokens.mjs",
     "check:tokens": "node scripts/build-tokens.mjs --check"

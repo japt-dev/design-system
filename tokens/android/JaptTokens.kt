@@ -1,4 +1,4 @@
-// AUTO-GENERATED FROM tokens/tokens.json (v1.3.1) — DO NOT EDIT MANUALLY.
+// AUTO-GENERATED FROM tokens/tokens.json (v1.4.0) — DO NOT EDIT MANUALLY.
 package dev.japt.designsystem.tokens
 
 import androidx.compose.animation.core.CubicBezierEasing
@@ -13,7 +13,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /**
- * JAPT. Swiss Industrial Minimalist Color Tokens (v1.3.1)
+ * JAPT. Swiss Industrial Minimalist Color Tokens (v1.4.0)
  * Rule: Disable Material You dynamicColor (dynamicColor = false) across all JAPT. apps.
  */
 object JaptColors {
@@ -24,10 +24,12 @@ object JaptColors {
     val Surface2 = Color(0xFF1C1C20)
     val LockStar = Color(0xEB0C0C0E)
     val GraphiteGrid = Color(0xFF27272A)
+    val ControlBorder = Color(0xFF71717A)
     val OffWhite = Color(0xFFF4F4F5)
     val SilverGray = Color(0xFFA1A1AA)
     val TextMuted = Color(0xFF71717A)
     val Crimson = Color(0xFFDC2626)
+    val TextOnDanger = Color(0xFFFFFFFF)
     val DangerTextDark = Color(0xFFEF4444)
     val SkeletonBase = Color(0xFF141417)
     val SkeletonHighlight = Color(0xFF1C1C20)
@@ -38,6 +40,7 @@ object JaptColors {
     val LightSurface1 = Color(0xFFFFFFFF)
     val LightSurface2 = Color(0xFFE4E4E7)
     val LightBorder = Color(0xFFD4D4D8)
+    val LightControlBorder = Color(0xFF71717A)
     val LightTextPrimary = Color(0xFF0C0C0E)
     val LightTextSecondary = Color(0xFF52525B)
     val DangerTextLight = Color(0xFFB91C1C)
@@ -75,7 +78,7 @@ val JaptDarkColorScheme = darkColorScheme(
     onSurfaceVariant = JaptColors.SilverGray,
     outline = JaptColors.GraphiteGrid,
     error = JaptColors.Crimson,
-    onError = JaptColors.OffWhite
+    onError = JaptColors.TextOnDanger
 )
 
 /** Always apply with dynamicColor = false to preserve monochrome + surgical crimson identity. */
@@ -92,7 +95,7 @@ val JaptLightColorScheme = lightColorScheme(
     onSurfaceVariant = JaptColors.LightTextSecondary,
     outline = JaptColors.LightBorder,
     error = JaptColors.Crimson,
-    onError = JaptColors.OffWhite
+    onError = JaptColors.TextOnDanger
 )
 
 object JaptRadii {
