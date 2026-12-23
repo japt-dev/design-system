@@ -27,7 +27,7 @@
           <polygon class="jp-diamond" points="50,43.58 58.42,52 50,60.42 41.58,52" fill="#DC2626" />
         </svg>
         <span class="brand-wordmark">JAPT<span class="crimson">.</span></span>
-        <span class="brand-divider"><span class="crimson">//</span> DESIGN SYSTEM v1.3.0</span>
+        <span class="brand-divider"><span class="crimson">//</span> DESIGN SYSTEM v1.3.1</span>
       </a>
 
       <nav class="site-nav" aria-label="Secciones del sistema">
@@ -248,14 +248,14 @@
             <tr>
               <td class="font-mono">#F4F4F5 sobre #0C0C0E</td>
               <td class="font-mono tnum">18.1:1</td>
-              <td class="font-mono">--text-primary</td>
+              <td class="font-mono">--text-primary (Dark)</td>
               <td>WCAG AAA — Títulos y texto principal en Dark Mode.</td>
             </tr>
             <tr>
               <td class="font-mono">#A1A1AA sobre #0C0C0E</td>
               <td class="font-mono tnum">7.5:1</td>
-              <td class="font-mono">--text-secondary</td>
-              <td>WCAG AAA — Metadatos, etiquetas y descripciones.</td>
+              <td class="font-mono">--text-secondary (Dark)</td>
+              <td>WCAG AAA — Metadatos, etiquetas y descripciones (Dark).</td>
             </tr>
             <tr>
               <td class="font-mono">#EF4444 sobre #0C0C0E</td>
@@ -264,16 +264,40 @@
               <td>WCAG AA — Texto pequeño de error/alerta en modo oscuro.</td>
             </tr>
             <tr>
+              <td class="font-mono">#0C0C0E sobre #F4F4F5</td>
+              <td class="font-mono tnum">18.1:1</td>
+              <td class="font-mono">--text-primary (Light)</td>
+              <td>WCAG AAA — Títulos y texto principal en Light Mode.</td>
+            </tr>
+            <tr>
+              <td class="font-mono">#52525B sobre #F4F4F5</td>
+              <td class="font-mono tnum">7.0:1</td>
+              <td class="font-mono">--text-secondary (Light)</td>
+              <td>WCAG AAA — Metadatos, etiquetas y descripciones (Light).</td>
+            </tr>
+            <tr>
               <td class="font-mono">#B91C1C sobre #F4F4F5</td>
               <td class="font-mono tnum">6.0:1</td>
               <td class="font-mono">--japt-color-danger-text (Light)</td>
               <td>WCAG AA — Texto pequeño de error/alerta en modo claro.</td>
             </tr>
             <tr>
-              <td class="font-mono">#DC2626 sobre #0C0C0E</td>
-              <td class="font-mono tnum">4.31:1</td>
+              <td class="font-mono">#DC2626 sobre #0C0C0E / #F4F4F5</td>
+              <td class="font-mono tnum">4.3:1</td>
               <td class="font-mono">--accent-crimson</td>
               <td><strong>Solo gráficos:</strong> rombo <code>◆</code>, punto <code>JAPT.</code>, <code>//</code>, bordes activos, pico heatmap o fondo REC.</td>
+            </tr>
+            <tr>
+              <td class="font-mono">#71717A sobre #F4F4F5</td>
+              <td class="font-mono tnum">4.4:1</td>
+              <td class="font-mono danger-text">Evitar en texto &lt;18px</td>
+              <td>Falla AA en texto normal sobre Light Canvas.</td>
+            </tr>
+            <tr>
+              <td class="font-mono">#A1A1AA sobre #F4F4F5</td>
+              <td class="font-mono tnum">2.35:1</td>
+              <td class="font-mono danger-text">Prohibido en Light</td>
+              <td>Falla AA — Solo válido en Dark Mode; nunca heredar en <code>[data-theme="light"]</code>.</td>
             </tr>
           </tbody>
         </table>
@@ -909,7 +933,7 @@
 
     <footer class="site-footer">
       <div>
-        <strong>JAPT<span class="crimson">.</span></strong> // DESIGN SYSTEM v1.3.0 — BY JAPT<span class="crimson">.</span>DEV (<a href="https://japt.dev" target="_blank" rel="noopener noreferrer" style="color: inherit;">@pulido.dev</a>)
+        <strong>JAPT<span class="crimson">.</span></strong> // DESIGN SYSTEM v1.3.1 — BY JAPT<span class="crimson">.</span>DEV (<a href="https://japt.dev" target="_blank" rel="noopener noreferrer" style="color: inherit;">@pulido.dev</a>)
       </div>
       <div class="footer-links">
         <button type="button" class="footer-link-btn" data-doc-viewer="design">DESIGN.md</button>

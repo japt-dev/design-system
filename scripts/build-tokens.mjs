@@ -25,6 +25,44 @@ const tokens = JSON.parse(fs.readFileSync(TOKENS_PATH, "utf8"));
 const VERSION = tokens.version;
 const HEADER_TEXT = `AUTO-GENERATED FROM tokens/tokens.json (v${VERSION}) — DO NOT EDIT MANUALLY.`;
 
+/** WCAG 2.1 relative luminance and contrast ratio (zero dependencies) */
+function relativeLuminance(hex) {
+  const [r, g, b] = hex
+    .replace("#", "")
+    .match(/.{2}/g)
+    .map((c) => {
+      const s = parseInt(c, 16) / 255;
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contrastRatio(fg, bg) {
+  const l1 = relativeLuminance(fg);
+  const l2 = relativeLuminance(bg);
+  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+}
+
+const WCAG_CHECKS = [
+  // Dark Mode
+  { name: "Dark primary text", fg: tokens.color.dark.textPrimary, bg: tokens.color.dark.canvas, min: 4.5 },
+  { name: "Dark secondary text", fg: tokens.color.dark.textSecondary, bg: tokens.color.dark.canvas, min: 4.5 },
+  { name: "Dark danger text", fg: tokens.state.semantic.danger.textDark, bg: tokens.color.dark.canvas, min: 4.5 },
+  // Light Mode
+  { name: "Light primary text", fg: tokens.color.light.textPrimary, bg: tokens.color.light.canvas, min: 4.5 },
+  { name: "Light secondary text", fg: tokens.color.light.textSecondary, bg: tokens.color.light.canvas, min: 4.5 },
+  { name: "Light danger text", fg: tokens.state.semantic.danger.textLight, bg: tokens.color.light.canvas, min: 4.5 }
+];
+
+for (const check of WCAG_CHECKS) {
+  const ratio = contrastRatio(check.fg, check.bg);
+  if (ratio < check.min) {
+    console.error(`FAIL WCAG AA: ${check.name} (${check.fg} on ${check.bg}) = ${ratio.toFixed(2)}:1 < ${check.min}:1`);
+    process.exit(1);
+  }
+  console.log(`WCAG OK: ${check.name} (${check.fg} on ${check.bg}) = ${ratio.toFixed(2)}:1`);
+}
+
 /** Convert #RRGGBB or #AARRGGBB to Compose Color(0xAARRGGBB) */
 function hexToCompose(hex) {
   const clean = hex.replace(/^#/, "").toUpperCase();

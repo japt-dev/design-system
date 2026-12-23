@@ -1,4 +1,4 @@
-# DESIGN.md — JAPT. Personal Brand & Multiplatform UI System (`v1.3.0`)
+# DESIGN.md — JAPT. Personal Brand & Multiplatform UI System (`v1.3.1`)
 
 > **Identidad:** Ingeniería industrial suiza minimalista para Jorge Pulido (`japt.dev` / `@pulido.dev`).
 > **Principio rector:** Rigor arquitectónico, alto contraste monocromático, retículas modulares limpias (`1px`/`1dp`) y uso quirúrgico del rojo carmesí (`#DC2626`, 5–10 % máximo).
@@ -35,15 +35,19 @@
 | `--text-secondary` | `#52525B` | Texto secundario y metadatos |
 | `--japt-color-danger-text` | `#B91C1C` | Texto pequeño de error/alerta sobre `#F4F4F5` / `#FFFFFF` (~6.0:1 WCAG AA) |
 
-### Pares de Contraste Permitidos (WCAG AA)
+### Pares de Contraste Permitidos (WCAG AA — Validado automáticamente en CI)
 
 | Par | Ratio aprox. | Estado |
 | :--- | :--- | :--- |
-| `#F4F4F5` sobre `#0C0C0E` | `18.1:1` | AAA — Texto principal dark |
-| `#A1A1AA` sobre `#0C0C0E` | `7.5:1` | AAA — Metadatos y texto secundario |
-| `#EF4444` sobre `#0C0C0E` | `5.4:1` | AA — Texto pequeño de error/alerta (dark) |
-| `#B91C1C` sobre `#F4F4F5` | `6.0:1` | AA — Texto pequeño de error/alerta (light) |
-| `#DC2626` sobre `#0C0C0E` | `4.31:1` | **Solo gráficos**, bordes, rombo `◆`, prefijos `//` o texto grande (`≥ 18px` / `14px bold`) |
+| `#F4F4F5` sobre `#0C0C0E` | `18.1:1` | AAA — Texto principal (Dark) |
+| `#A1A1AA` sobre `#0C0C0E` | `7.5:1` | AAA — Metadatos y texto secundario (Dark) |
+| `#EF4444` sobre `#0C0C0E` | `5.4:1` | AA — Texto pequeño de error/alerta (Dark) |
+| `#0C0C0E` sobre `#F4F4F5` | `18.1:1` | AAA — Texto principal (Light) |
+| `#52525B` sobre `#F4F4F5` | `7.0:1` | AAA — Metadatos y texto secundario (`--text-secondary` en Light) |
+| `#B91C1C` sobre `#F4F4F5` | `6.0:1` | AA — Texto pequeño de error/alerta (Light) |
+| `#DC2626` sobre `#0C0C0E` / `#F4F4F5` | `4.3:1` | **Solo gráficos**, bordes, rombo `◆`, prefijos `//` o texto grande (`≥ 18px` / `14px bold`) |
+| `#71717A` sobre `#F4F4F5` | `4.4:1` | **Evitar en texto `<18px`** (Falla AA en Light) |
+| `#A1A1AA` sobre `#F4F4F5` | `2.35:1` | **Prohibido en Light** — Solo válido en Dark Mode; nunca heredar en `[data-theme="light"]` |
 
 > **Regla Android / Wear OS:** desactivar el tintado dinámico de Material You (`system_accent1_*`) en apps y widgets para preservar la identidad monocromática + carmesí quirúrgico.
 

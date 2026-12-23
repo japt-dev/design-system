@@ -1,4 +1,4 @@
-// AUTO-GENERATED FROM tokens/tokens.json (v1.3.0) — DO NOT EDIT MANUALLY.
+// AUTO-GENERATED FROM tokens/tokens.json (v1.3.1) — DO NOT EDIT MANUALLY.
 package dev.japt.designsystem.tokens
 
 import androidx.compose.animation.core.CubicBezierEasing
@@ -13,7 +13,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /**
- * JAPT. Swiss Industrial Minimalist Color Tokens (v1.3.0)
+ * JAPT. Swiss Industrial Minimalist Color Tokens (v1.3.1)
  * Rule: Disable Material You dynamicColor (dynamicColor = false) across all JAPT. apps.
  */
 object JaptColors {
