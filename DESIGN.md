@@ -1,4 +1,4 @@
-# DESIGN.md — JAPT. Personal Brand & Multiplatform UI System (`v1.4.0`)
+# DESIGN.md — JAPT. Personal Brand & Multiplatform UI System (`v1.4.1`)
 
 > **Identidad:** Ingeniería industrial suiza minimalista para Jorge Pulido (`japt.dev` / `@pulido.dev`).
 > **Principio rector:** Rigor arquitectónico, alto contraste monocromático, retículas modulares limpias (`1px`/`1dp`) y uso quirúrgico del rojo carmesí (`#DC2626`, 5–10 % máximo).
@@ -52,7 +52,7 @@
 | `#DC2626` sobre `#0C0C0E` / `#F4F4F5` | `4.05:1` / `4.39:1` | **Solo gráficos**, bordes, rombo `◆`, prefijos `//` o pico heatmap |
 | `#A1A1AA` sobre `#F4F4F5` | `2.35:1` | **Prohibido en Light** — Solo válido en Dark Mode; nunca heredar en `[data-theme="light"]` |
 
-> **Regla de Voz Bilingüe:** telemetría y metadatos técnicos en **inglés** (`EN`, uppercase, `JetBrains Mono`: `OK //`, `SYNC 64%`, `STATE // LOADING`); interfaz, títulos y acciones humanas en **español** (`ES`, `Inter` / `Space Grotesk`).
+> **Regla de Voz Bilingüe:** telemetría y prefijos técnicos en **inglés** (`EN_PREFIX //`, uppercase, `JetBrains Mono`: formato híbrido `OK // SINCRONIZADO`, `WARN // COLA OFFLINE`, `SYNC 64%`); interfaz, pestañas, títulos y acciones humanas en **español** (`ES`, `Inter` / `Space Grotesk`).
 
 > **Regla Android / Wear OS:** desactivar el tintado dinámico de Material You (`system_accent1_*`) en apps y widgets para preservar la identidad monocromática + carmesí quirúrgico.
 

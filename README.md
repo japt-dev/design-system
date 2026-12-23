@@ -4,7 +4,7 @@
 
 [![Brand](https://img.shields.io/badge/brand-JAPT.-0C0C0E?style=flat-square)](DESIGN.md)
 [![Accent](https://img.shields.io/badge/accent-%23DC2626-DC2626?style=flat-square)](tokens/tokens.json)
-[![Version](https://img.shields.io/badge/version-1.4.0-0C0C0E?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.4.1-0C0C0E?style=flat-square)](CHANGELOG.md)
 [![Live Docs](https://img.shields.io/badge/docs-GitHub%20Pages-0C0C0E?style=flat-square)](https://japt-dev.github.io/design-system/)
 
 ---

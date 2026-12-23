@@ -24,7 +24,7 @@
           <polygon class="jp-diamond" points="50,43.58 58.42,52 50,60.42 41.58,52" fill="#DC2626" />
         </svg>
         <span class="brand-wordmark">JAPT<span class="crimson">.</span></span>
-        <span class="brand-divider"><span class="crimson">//</span> DESIGN SYSTEM v1.4.0</span>
+        <span class="brand-divider"><span class="crimson">//</span> DESIGN SYSTEM v1.4.1</span>
       </a>
 
       <nav class="site-nav" aria-label="Secciones del sistema">
@@ -186,7 +186,7 @@
         <span class="diamond-bullet" aria-hidden="true"></span>
         <span>
           <strong>Regla Android / Wear OS:</strong> desactivar Material You (<code>dynamicColor = false</code>).
-          <strong>Voz Bilingüe:</strong> telemetría y metadatos técnicos en inglés (<code>EN</code>, uppercase, <code>JetBrains Mono</code>: <code>OK //</code>, <code>SYNC 64%</code>); interfaz y acciones humanas en español (<code>ES</code>, <code>Inter</code> / <code>Space Grotesk</code>).
+          <strong>Voz Bilingüe:</strong> telemetría y prefijos en inglés (<code>EN_PREFIX //</code>, <code>JetBrains Mono</code> uppercase: <code>OK // SINCRONIZADO</code>, <code>SYNC 64%</code>); interfaz y acciones humanas en español (<code>ES</code>, <code>Inter</code> / <code>Space Grotesk</code>).
           <strong>Carmesí #DC2626:</strong> de Marca (rombo <code>◆</code>, punto, <code>//</code>, tab activa, pico heatmap) vs. Semántico Crítico (REC, Error Boundary, destructivo).
         </span>
       </div>
@@ -509,9 +509,9 @@
           <div>
             <div class="lab-group-label">PESTAÑAS CON INDICADOR CARMESÍ</div>
             <div class="demo-tabs" role="tablist" aria-label="Vistas de aplicación">
-              <button class="demo-tab" role="tab" type="button" aria-selected="true" data-tab-panel="Resumen diario de capturas y racha activa en modo tabular.">01 Today</button>
-              <button class="demo-tab" role="tab" type="button" aria-selected="false" data-tab-panel="Captura de voz inmediata con estado REC carmesí y cero rebote.">02 Capture</button>
-              <button class="demo-tab" role="tab" type="button" aria-selected="false" data-tab-panel="Telemetría semanal sintetizada por IA con rombo en pulso contenido.">03 Digest</button>
+              <button class="demo-tab" role="tab" type="button" aria-selected="true" data-tab-panel="Resumen diario de capturas y racha activa en modo tabular.">01 Hoy</button>
+              <button class="demo-tab" role="tab" type="button" aria-selected="false" data-tab-panel="Captura de voz inmediata con estado REC carmesí y cero rebote.">02 Captura</button>
+              <button class="demo-tab" role="tab" type="button" aria-selected="false" data-tab-panel="Telemetría semanal sintetizada por IA con rombo en pulso contenido.">03 Resumen</button>
             </div>
             <p id="tab-output" class="secondary" style="margin: 12px 0 0; font-size: 13.5px;">
               Resumen diario de capturas y racha activa en modo tabular.
@@ -890,97 +890,6 @@
           </div>
         </div>
       </div>
-      </div>
-
-      <!-- Subtab 03: Retícula, Espaciado & Capas -->
-      <div class="subtab-panel" data-s04-panel="layout" hidden>
-        <div class="grid-2">
-          <div class="cell" style="border-bottom: none;">
-            <p class="section-kicker">SPACE <span class="crimson">//</span> ESCALA BASE 4PX / 4DP</p>
-            <p class="cell-text">Escala estricta de <code>0</code> a <code>96px</code> definida en <code>tokens.json</code> para eliminar márgenes arbitrarios.</p>
-            <div class="space-list">
-              <div class="space-row"><span>--space-1</span><span class="tnum secondary">4px</span><div class="space-bar" style="width: 4px;"></div></div>
-              <div class="space-row"><span>--space-2</span><span class="tnum secondary">8px</span><div class="space-bar" style="width: 8px;"></div></div>
-              <div class="space-row"><span>--space-3</span><span class="tnum secondary">12px</span><div class="space-bar" style="width: 12px;"></div></div>
-              <div class="space-row"><span>--space-4</span><span class="tnum secondary">16px</span><div class="space-bar" style="width: 16px;"></div></div>
-              <div class="space-row"><span>--space-6</span><span class="tnum secondary">24px</span><div class="space-bar" style="width: 24px;"></div></div>
-              <div class="space-row"><span>--space-8</span><span class="tnum secondary">32px</span><div class="space-bar" style="width: 32px;"></div></div>
-              <div class="space-row"><span>--space-12</span><span class="tnum secondary">48px</span><div class="space-bar" style="width: 48px;"></div></div>
-              <div class="space-row"><span>--space-16</span><span class="tnum secondary">64px</span><div class="space-bar" style="width: 64px;"></div></div>
-              <div class="space-row"><span>--space-24</span><span class="tnum secondary">96px</span><div class="space-bar" style="width: 96px;"></div></div>
-            </div>
-          </div>
-          <div class="cell" style="border-bottom: none;">
-            <p class="section-kicker">GRID &amp; Z-INDEX <span class="crimson">//</span> 12 COL DESKTOP · 4 COL MÓVIL</p>
-            <p class="cell-text">Contenedor máximo <code>1280px</code> con bordes estructurales <code>1px</code> (<code>--border-grid</code>) y jerarquía de capas explícita.</p>
-            <div class="grid-columns-demo" aria-label="Retícula de 12 columnas">
-              <div class="grid-col-bar">01</div><div class="grid-col-bar">02</div><div class="grid-col-bar">03</div><div class="grid-col-bar">04</div>
-              <div class="grid-col-bar">05</div><div class="grid-col-bar">06</div><div class="grid-col-bar">07</div><div class="grid-col-bar">08</div>
-              <div class="grid-col-bar">09</div><div class="grid-col-bar">10</div><div class="grid-col-bar">11</div><div class="grid-col-bar">12</div>
-            </div>
-            <div class="spec-table-wrap" style="margin-top: 18px; border: 1px solid var(--border-grid);">
-              <table class="spec-table">
-                <thead><tr><th>Token</th><th>Valor</th><th>Capa</th></tr></thead>
-                <tbody>
-                  <tr><td class="font-mono">--z-base</td><td class="font-mono tnum">0</td><td>Contenido y retícula base</td></tr>
-                  <tr><td class="font-mono">--z-sticky</td><td class="font-mono tnum">100</td><td>Header fijo y barras</td></tr>
-                  <tr><td class="font-mono">--z-dropdown</td><td class="font-mono tnum">200</td><td>Menús y popovers</td></tr>
-                  <tr><td class="font-mono">--z-overlay</td><td class="font-mono tnum">300</td><td>Backdrops de diálogo</td></tr>
-                  <tr><td class="font-mono">--z-modal</td><td class="font-mono tnum">400</td><td>Visores y diálogos</td></tr>
-                  <tr><td class="font-mono">--z-toast</td><td class="font-mono tnum">500</td><td>Notificaciones y feedback</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Subtab 04: En Contexto (Apps del ecosistema) -->
-      <div class="subtab-panel" data-s04-panel="apps" hidden>
-        <div class="system-states-grid">
-          <div class="system-state-cell">
-            <div class="app-mock">
-              <div class="app-mock-bar">
-                <span>MOEBIUS MIND <span class="crimson">//</span> CAPTURE</span>
-                <span class="danger-text">● REC</span>
-              </div>
-              <div class="app-mock-body">
-                <div class="font-heading" style="font-size: 20px;">Nota de voz rápida</div>
-                <div class="font-mono tnum" style="font-size: 26px;">00:14<span class="crimson">.</span>82</div>
-                <div class="japt-hairline-track"><div class="japt-hairline-bar" style="width: 48%;"></div></div>
-                <div class="font-mono secondary" style="font-size: 10.5px;">WHISPER OFFLINE · BY JAPT<span class="crimson">.</span>DEV</div>
-              </div>
-            </div>
-          </div>
-          <div class="system-state-cell">
-            <div class="app-mock">
-              <div class="app-mock-bar">
-                <span>FRAMEDATE <span class="crimson">//</span> STAMP</span>
-                <span>EXIF OK</span>
-              </div>
-              <div class="app-mock-body">
-                <div class="font-heading" style="font-size: 20px;">2026-12-22 23:45</div>
-                <div class="font-mono secondary" style="font-size: 11px;">32.57° N · 116.62° W · TECATE</div>
-                <div class="semantic-badges"><span class="semantic-badge"><span class="crimson">OK //</span> 100% CALIDAD</span></div>
-                <div class="font-mono secondary" style="font-size: 10.5px;">VIEWFINDER · BY JAPT<span class="crimson">.</span>DEV</div>
-              </div>
-            </div>
-          </div>
-          <div class="system-state-cell">
-            <div class="app-mock app-mock--amoled">
-              <div class="app-mock-bar" style="border-color: #27272A;">
-                <span>JAPT<span class="crimson">.</span> // WATCH</span>
-                <span style="color: #A1A1AA;">AMOLED</span>
-              </div>
-              <div class="app-mock-body" style="align-items: center; text-align: center; justify-content: center;">
-                <div class="font-heading tnum" style="font-size: 40px; line-height: 1;">23<span class="crimson">:</span>45</div>
-                <div class="font-mono" style="font-size: 11px; color: #A1A1AA;">MAR 22 DIC · 21°C CLEAR</div>
-                <div class="font-mono" style="font-size: 10px; color: #71717A;">BAT 84% · AOD #52525B</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- 06 // MOVIMIENTO & ESTADOS DE IA -->
@@ -1130,7 +1039,7 @@
 
     <footer class="site-footer">
       <div>
-        <strong>JAPT<span class="crimson">.</span></strong> // DESIGN SYSTEM v1.4.0 — BY <a href="https://japt.dev" target="_blank" rel="noopener noreferrer" style="color: inherit;">JAPT<span class="crimson">.</span>DEV</a>
+        <strong>JAPT<span class="crimson">.</span></strong> // DESIGN SYSTEM v1.4.1 — BY <a href="https://japt.dev" target="_blank" rel="noopener noreferrer" style="color: inherit;">JAPT<span class="crimson">.</span>DEV</a>
       </div>
       <div class="footer-links">
         <button type="button" class="footer-link-btn" data-doc-viewer="design">DESIGN.md</button>

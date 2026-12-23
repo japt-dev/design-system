@@ -612,9 +612,29 @@ if (checkMode) {
       outOfSync++;
     }
   }
+  // Duplicate id="..." and data-s04-panel="..." check in index.html
+  const htmlText = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  const seenIds = new Set();
+  for (const [, id] of htmlText.matchAll(/\bid="([^"]+)"/g)) {
+    if (seenIds.has(id)) {
+      console.error(`DUPLICATE HTML ID: id="${id}" in index.html`);
+      outOfSync++;
+    }
+    seenIds.add(id);
+  }
+  const seenPanels = new Set();
+  for (const [, panel] of htmlText.matchAll(/\bdata-s04-panel="([^"]+)"/g)) {
+    if (seenPanels.has(panel)) {
+      console.error(`DUPLICATE PANEL: data-s04-panel="${panel}" in index.html`);
+      outOfSync++;
+    }
+    seenPanels.add(panel);
+  }
+
   if (outOfSync === 0) {
     console.log(`SEMVER OK: v${VERSION} across package.json, tokens.json, DESIGN.md, README.md, index.html`);
     console.log(`CSS VARS OK: ${usedVars.size} variables verified in styles.css`);
+    console.log(`HTML OK: ${seenIds.size} unique IDs and ${seenPanels.size} unique Section 04 panels verified`);
   }
 }
 

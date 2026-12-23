@@ -2,6 +2,13 @@
 
 All notable changes to `japt-dev/design-system` are documented here following [Semantic Versioning](https://semver.org/).
 
+## [1.4.1] — 2026-12-22
+### Fixed
+- Eliminado bloque HTML duplicado de sub-tabs 03 y 04 que había quedado residual al final de la Sección `05` en `index.html`.
+- Alineadas las pestañas de ejemplo de la Sección `04` a español (`01 Hoy · 02 Captura · 03 Resumen`) y documentado el formato híbrido `EN_PREFIX // Etiqueta ES` para badges de estado.
+### Added
+- Check automático en `scripts/build-tokens.mjs --check` (y CI) que detecta atributos `id="..."` o paneles `data-s04-panel="..."` duplicados en `index.html`.
+
 ## [1.4.0] — 2026-12-22
 ### Added
 - `--text-on-danger: #FFFFFF` (`4.83:1` WCAG AA sobre `#DC2626`) para botones destructivos / `DETENER GRABACIÓN`.
