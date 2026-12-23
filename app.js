@@ -108,9 +108,10 @@
       filename: "AGENTS.md",
       mime: "text/markdown",
       content: `## Design System (JAPT. Standard)
-- Source of truth: \`DESIGN.md\` and \`tokens/tokens.json\` from \`japt-dev/design-system\` (v1.1.0).
+- Source of truth: \`DESIGN.md\` and \`tokens/tokens.json\` from \`japt-dev/design-system\` (v1.2.0).
 - Strictly monochrome surfaces (\`#0C0C0E\` / \`#141417\` / \`#1C1C20\`; \`#000000\` on Wear OS) with \`1px\`/\`1dp\` \`#27272A\` borders and \`0–4px\` radii.
 - Crimson \`#DC2626\` is limited to 5–10% (diamond core, \`JAPT.\` period, \`//\` prefixes, recording/destructive states, heatmap peak). Use \`#EF4444\` (dark) / \`#B91C1C\` (light) for small error text.
+- System states: Empty (\`1px dashed\`, neutral \`◆\`), Loading (flat \`1400ms\` skeleton pulse, \`2px\` hairline progress bar, or \`AI Thinking\` diamond — no generic spinners or gradient shimmer), Error Boundary (\`Surface 1\` + \`1px solid #DC2626\` border, never full-red backgrounds).
 - Fonts: Space Grotesk (700), Inter (400/500), JetBrains Mono (500, \`tnum\` mandatory on metrics/timers).
 - Motion: \`cubic-bezier(0.22, 1, 0.36, 1)\` only; zero spring/bounce; honor \`prefers-reduced-motion\`.
 - No glows, gradients, liquid glass, pill buttons (\`9999px\`), emojis, \`< />\` clichés, or AI sparkles (\`✦\`).`
@@ -119,23 +120,7 @@
       filename: "tokens.css",
       url: "./tokens/tokens.css",
       mime: "text/css",
-      content: `/* JAPT. Personal Brand & UI System — CSS Tokens (v1.1.0) */
-:root {
-  --bg-amoled: #000000;
-  --bg-canvas: #0C0C0E;
-  --bg-surface-1: #141417;
-  --bg-surface-2: #1C1C20;
-  --border-grid: #27272A;
-  --text-primary: #F4F4F5;
-  --text-secondary: #A1A1AA;
-  --text-muted: #71717A;
-  --accent-crimson: #DC2626;
-  --japt-color-danger-text: #EF4444;
-  --japt-focus-width: 2px;
-  --japt-focus-offset: 2px;
-  --japt-focus-color: #F4F4F5;
-  --ease-mechanical: cubic-bezier(0.22, 1, 0.36, 1);
-}`
+      content: `/* JAPT. Personal Brand & UI System — CSS Tokens (v1.2.0) */`
     },
     json: {
       filename: "tokens.json",
@@ -144,14 +129,14 @@
       content: `{
   "$schema": "https://tr.designtokens.org/format/",
   "brand": "JAPT.",
-  "version": "1.1.0"
+  "version": "1.2.0"
 }`
     },
     design: {
       filename: "DESIGN.md",
       url: "./DESIGN.md",
       mime: "text/markdown",
-      content: `# DESIGN.md — JAPT. Personal Brand & Multiplatform UI System (v1.1.0)`
+      content: `# DESIGN.md — JAPT. Personal Brand & Multiplatform UI System (v1.2.0)`
     }
   };
 
@@ -311,6 +296,44 @@
   const toastDemoBtn = document.getElementById("toast-demo-btn");
   if (toastDemoBtn) {
     toastDemoBtn.addEventListener("click", () => showToast("OK // EVENTO REGISTRADO EN CARBON MATTE"));
+  }
+
+  /* System States: Empty · Skeleton · Error Boundary */
+  const skeletonToggle = document.getElementById("skeleton-toggle");
+  const skeletonView = document.getElementById("skeleton-view");
+  const loadedView = document.getElementById("loaded-view");
+  const loadingLabel = document.getElementById("loading-label");
+  const loadingHairline = document.getElementById("loading-hairline");
+
+  if (skeletonToggle && skeletonView && loadedView) {
+    skeletonToggle.addEventListener("click", () => {
+      const isLoading = skeletonToggle.getAttribute("aria-pressed") === "true";
+      const next = !isLoading;
+      skeletonToggle.setAttribute("aria-pressed", String(next));
+      skeletonToggle.textContent = next ? "Simular carga: ON" : "Simular carga: OFF";
+      skeletonView.hidden = !next;
+      loadedView.hidden = next;
+      if (loadingLabel) loadingLabel.textContent = next ? "STATE // LOADING · SYNC 64%" : "STATE // READY · SYNC 100%";
+      if (loadingHairline) loadingHairline.style.width = next ? "64%" : "100%";
+    });
+  }
+
+  const emptyActionBtn = document.getElementById("empty-action-btn");
+  if (emptyActionBtn) {
+    emptyActionBtn.addEventListener("click", () => showToast("00 // NUEVA CAPTURA INICIADA"));
+  }
+
+  const errorRetryBtn = document.getElementById("error-retry-btn");
+  if (errorRetryBtn) {
+    errorRetryBtn.addEventListener("click", () => showToast("SYNC // REINTENTANDO CONEXIÓN..."));
+  }
+
+  const errorCopyBtn = document.getElementById("error-copy-btn");
+  const errorTraceText = document.getElementById("error-trace-text");
+  if (errorCopyBtn && errorTraceText) {
+    errorCopyBtn.addEventListener("click", () => {
+      copyText(errorTraceText.textContent.trim(), "ERR // 503_SYNC_TIMEOUT");
+    });
   }
 
   /* Demo tabs */

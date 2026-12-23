@@ -1,4 +1,4 @@
-# DESIGN.md — JAPT. Personal Brand & Multiplatform UI System (`v1.1.0`)
+# DESIGN.md — JAPT. Personal Brand & Multiplatform UI System (`v1.2.0`)
 
 > **Identidad:** Ingeniería industrial suiza minimalista para Jorge Pulido (`japt.dev` / `@pulido.dev`).
 > **Principio rector:** Rigor arquitectónico, alto contraste monocromático, retículas modulares limpias (`1px`/`1dp`) y uso quirúrgico del rojo carmesí (`#DC2626`, 5–10 % máximo).
@@ -58,7 +58,18 @@ Para preservar el 90–95 % monocromático y evitar verdes/amarillos/azules arbi
 - **Info:** `INFO //` (`#A1A1AA` dark / `#52525B` light)
 - **Danger:** borde/acento `#DC2626` + texto de validación `--japt-color-danger-text` (`#EF4444` dark / `#B91C1C` light).
 - **Disabled:** `opacity: 0.4`, `fg: #52525B`, `bg: #141417`, `border: #27272A`.
-- **Skeleton:** `base: #141417`, `highlight: #1C1C20` (light: `#E4E4E7` / `#F4F4F5`).
+- **Skeleton:** `base: #141417`, `highlight: #1C1C20` (`baseLight: #E4E4E7`, `highlightLight: #F4F4F5`).
+
+### Estados de Sistema (Empty · Loading / Skeleton · Error Boundary)
+> **Regla explícita:** Prohibidos los spinners circulares genéricos, shimmer con gradientes y fondos rojos saturados en errores; usar **Skeleton plano**, **barra hairline `2px`** o **Error Boundary con borde `1px solid #DC2626`**.
+
+1. **Empty State (`00 // EMPTY`):** contenedor `Surface 1` (`#141417`), borde `1px dashed var(--border-grid)`, radio `4px`/`4dp`, padding `32–48px`. Prefijo técnico `00 // SIN REGISTROS` (`--text-secondary`), glifo opcional `◆` en `#52525B` (nunca carmesí), título factual (`h3`), descripción máx. 2 líneas y botón primario monocromático.
+2. **Loading / Skeleton (`STATE: LOADING`):**
+   - *A. Skeleton de layout:* bloques planos `2px`/`4px` con pulso mecánico discreto entre `--state-skeleton-base` y `--state-skeleton-highlight` (`1400ms`, `cubic-bezier(0.22, 1, 0.36, 1)`, alterno). Bajo `prefers-reduced-motion: reduce`: bloque estático en `--state-skeleton-base` con borde `1px solid var(--border-grid)`.
+   - *B. Progreso determinado/indeterminado:* barra hairline `2px` (`border-radius: 0px`), track `#27272A`, activa `#F4F4F5` (dark) / `#0C0C0E` (light), etiqueta `SYNC // 64%` en `JetBrains Mono` con `tnum`.
+   - *C. Inferencia / AI Thinking:* isotipo estático con rombo `#DC2626` en pulso contenido + etiqueta `AI // PROCESANDO`.
+   - *Android / Jetpack Compose:* usar `Box` con `animateColorAsState` (sin `CircularProgressIndicator` por defecto) y `LinearProgressIndicator` de `2.dp` con `strokeCap = StrokeCap.Butt`.
+3. **Error Boundary / System Fault (`ERR // FAULT`):** contenedor `Surface 1` (`#141417`), borde `1px solid #DC2626`, radio `4px`. Cabecera `ERR // [CÓDIGO]` en `--japt-color-danger-text` (WCAG AA), título claro, traza opcional en `Surface 2` (`1px solid #27272A`, `JetBrains Mono 12px`) + botón primario monocromático (`Reintentar`) y secundario `1px` (`Copiar log` / `Volver`).
 
 ### Escala de Espaciado (`space`, base `4px` / `4dp`)
 `0` (`0px`), `1` (`4px`), `2` (`8px`), `3` (`12px`), `4` (`16px`), `5` (`20px`), `6` (`24px`), `8` (`32px`), `10` (`40px`), `12` (`48px`), `16` (`64px`), `20` (`80px`), `24` (`96px`).
@@ -123,7 +134,7 @@ Todo producto propio con identidad independiente debe construirse con las mismas
 ## 6. Movimiento, Duraciones y Reduced Motion
 
 - **Curva única:** `cubic-bezier(0.22, 1, 0.36, 1)` (mecánica, cero rebote elástico ni sobreimpulso `scale(1.06)`).
-- **Duraciones (`motion.duration`):** `instant: 100ms` (hover bordes/links) · `fast: 150ms` (botones/tabs/tooltips) · `normal: 250ms` (modales/paneles/rotación `90°`) · `slow: 400ms` (cambios de tema/vista) · `signature: 1650ms` (entrada de 3 fases).
+- **Duraciones (`motion.duration`):** `instant: 100ms` (hover bordes/links) · `fast: 150ms` (botones/tabs/tooltips) · `normal: 250ms` (modales/paneles/rotación `90°`) · `slow: 400ms` (cambios de tema/vista) · `skeleton: 1400ms` (pulso mecánico alterno) · `signature: 1650ms` (entrada de 3 fases).
 - **Firma de entrada:** `01 // SPINE` (`0–550ms`) → `02 // J + P` (`520–1100ms`) → `03 // AI CORE` (`1100–1650ms`, escala estrictamente monotónica `scale(0.45) → scale(1)`).
 - **Hover / Reloj:** estructura fija; únicamente el rombo carmesí gira `90°` de forma mecánica (`250ms`).
 - **AI Thinking / Inferencia:** estructura del isotipo inmóvil; únicamente el rombo central `#DC2626` ejecuta un pulso rítmico contenido.

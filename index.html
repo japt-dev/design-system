@@ -27,7 +27,7 @@
           <polygon class="jp-diamond" points="50,43.58 58.42,52 50,60.42 41.58,52" fill="#DC2626" />
         </svg>
         <span class="brand-wordmark">JAPT<span class="crimson">.</span></span>
-        <span class="brand-divider"><span class="crimson">//</span> DESIGN SYSTEM v1.1.0</span>
+        <span class="brand-divider"><span class="crimson">//</span> DESIGN SYSTEM v1.2.0</span>
       </a>
 
       <nav class="site-nav" aria-label="Secciones del sistema">
@@ -514,6 +514,71 @@
           </div>
         </div>
       </div>
+
+      <!-- Estados de Sistema: Empty · Skeleton · Error Boundary -->
+      <div class="color-group-bar" style="border-top: 1px solid var(--border-grid);">
+        <span>ESTADOS DE SISTEMA <span class="crimson">//</span> EMPTY · SKELETON · ERROR BOUNDARY</span>
+        <button id="skeleton-toggle" class="btn btn-secondary btn-mono" type="button" aria-pressed="true">Simular carga: ON</button>
+      </div>
+      <div class="system-states-grid">
+        <!-- 1. Empty State -->
+        <div class="system-state-cell">
+          <div class="japt-empty" role="status">
+            <div class="japt-state-head">
+              <span class="japt-mono-label">00 // SIN REGISTROS</span>
+              <span class="japt-empty-diamond" aria-hidden="true"></span>
+            </div>
+            <h3 class="cell-title" style="margin: 0;">Aún no hay capturas hoy</h3>
+            <p class="cell-text">Las notas rápidas y audios procesados aparecerán en esta retícula.</p>
+            <div class="btn-row" style="margin-top: 6px;">
+              <button id="empty-action-btn" class="btn btn-primary" type="button">Nueva captura</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Loading / Skeleton -->
+        <div class="system-state-cell">
+          <div class="japt-loading-card" aria-live="polite">
+            <div class="japt-state-head">
+              <span id="loading-label" class="japt-mono-label tnum">STATE // LOADING · SYNC 64%</span>
+              <span class="font-mono muted" style="font-size: 10.5px;">1400ms</span>
+            </div>
+
+            <div class="japt-hairline-track" aria-hidden="true">
+              <div id="loading-hairline" class="japt-hairline-bar" style="width: 64%;"></div>
+            </div>
+
+            <div id="skeleton-view" class="japt-skeleton-stack">
+              <div class="japt-skeleton" style="height: 14px; width: 46%;"></div>
+              <div class="japt-skeleton" style="height: 22px; width: 88%;"></div>
+              <div class="japt-skeleton" style="height: 12px; width: 100%;"></div>
+              <div class="japt-skeleton" style="height: 12px; width: 72%;"></div>
+              <div class="japt-skeleton" style="height: 36px; width: 100%; border-radius: 4px; margin-top: 4px;"></div>
+            </div>
+
+            <div id="loaded-view" class="japt-loaded-stack" hidden>
+              <span class="japt-mono-label"><span class="crimson">OK //</span> DIGEST CARGADO</span>
+              <h3 class="cell-title" style="margin: 0;">04 capturas sintetizadas</h3>
+              <p class="cell-text">Última sincronización verificada sobre retícula Carbon Matte sin spinners ni shimmer neón.</p>
+              <div class="font-mono secondary tnum" style="font-size: 11px;">LATENCY: 142ms · AI // READY</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Error Boundary / System Fault -->
+        <div class="system-state-cell">
+          <div class="japt-error-boundary" role="alert">
+            <span class="japt-mono-label danger-text">ERR // 503_SYNC_TIMEOUT</span>
+            <h3 class="cell-title" style="margin: 0;">No se pudo completar la sincronización</h3>
+            <p class="cell-text">Tus cambios locales siguen guardados en caché.</p>
+            <pre id="error-trace-text" class="japt-error-trace">POST /api/v1/sync — timeout after 8000ms</pre>
+            <div class="btn-row">
+              <button id="error-retry-btn" class="btn btn-primary" type="button">Reintentar</button>
+              <button id="error-copy-btn" class="btn btn-secondary btn-mono" type="button">Copiar log</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- 05 // ICONOGRAFÍA Y ECOSISTEMA -->
@@ -753,7 +818,7 @@
       <div class="callout-bar">
         <span class="diamond-bullet" aria-hidden="true"></span>
         <span>
-          <strong>Duraciones:</strong> <code>instant 100ms</code> · <code>fast 150ms</code> · <code>normal 250ms</code> · <code>slow 400ms</code> · <code>signature 1650ms</code>.
+          <strong>Duraciones:</strong> <code>instant 100ms</code> · <code>fast 150ms</code> · <code>normal 250ms</code> · <code>slow 400ms</code> · <code>skeleton 1400ms</code> · <code>signature 1650ms</code>.
           <strong>Reduced Motion:</strong> en Web usar <code>prefers-reduced-motion: reduce</code> (estado final inmediato); en Android/Wear OS respetar <code>Settings.Global.ANIMATOR_DURATION_SCALE == 0f</code> y sustituir el pulso AI Thinking por un indicador estático.
         </span>
       </div>
@@ -842,7 +907,7 @@
 
     <footer class="site-footer">
       <div>
-        <strong>JAPT<span class="crimson">.</span></strong> // DESIGN SYSTEM v1.1.0 — BY JAPT<span class="crimson">.</span>DEV (<a href="https://japt.dev" target="_blank" rel="noopener noreferrer" style="color: inherit;">@pulido.dev</a>)
+        <strong>JAPT<span class="crimson">.</span></strong> // DESIGN SYSTEM v1.2.0 — BY JAPT<span class="crimson">.</span>DEV (<a href="https://japt.dev" target="_blank" rel="noopener noreferrer" style="color: inherit;">@pulido.dev</a>)
       </div>
       <div class="footer-links">
         <button type="button" class="footer-link-btn" data-doc-viewer="design">DESIGN.md</button>
