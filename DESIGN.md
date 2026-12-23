@@ -67,7 +67,10 @@
 Ver [`assets/svg/jp-eje-compartido.svg`](assets/svg/jp-eje-compartido.svg). Trazos `#F4F4F5` (`#0C0C0E` en light), `stroke-width="9"`, `stroke-linecap="butt"`, `stroke-linejoin="miter"`, con rombo central `#DC2626`.
 
 ### Isotipos de Producto (Familia `by JAPT.DEV`)
-Todo producto propio con identidad independiente (como **Moebius Mind**, ver [`assets/svg/moebius-angular.svg`](assets/svg/moebius-angular.svg)) debe construirse con las mismas reglas geométricas: trazo angular `stroke-width="9"`, `butt`/`miter`, diagonales limpias a 45° y el **rombo carmesí `#DC2626`** como firma central de la familia `JAPT.`.
+Todo producto propio con identidad independiente debe construirse con las mismas reglas geométricas: trazo angular `stroke-width="8..9"`, `butt`/`miter`, diagonales limpias a 45° y el **rombo carmesí `#DC2626`** como firma central de la familia `JAPT.`:
+- **Moebius Mind:** [`assets/svg/moebius-angular.svg`](assets/svg/moebius-angular.svg)
+- **FrameDate:** [`assets/svg/framedate-viewfinder.svg`](assets/svg/framedate-viewfinder.svg) y vectores Android en [`assets/android/framedate/`](assets/android/framedate/)
+- **japt-watch (Wear OS):** variantes AMOLED/AOD y set de 8 iconos de clima geométricos en [`assets/svg/watch/`](assets/svg/watch/)
 
 ### Iconografía Interna (`24×24 dp`)
 - Trazo uniforme de **`2dp`**, `strokeLineCap="butt"` y `strokeLineJoin="miter"` (cero puntas redondeadas).

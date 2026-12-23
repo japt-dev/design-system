@@ -12,6 +12,10 @@
 
 ```text
 design-system/
+├── index.html                       # GitHub Page interactiva del Design System (Dark/Light, demos y galería)
+├── styles.css                       # Estilos de la documentación (basados en tokens/tokens.css)
+├── app.js                           # Interactividad: theme toggle, blueprints, heatmap, motion y copy
+├── .nojekyll                        # Desactiva Jekyll para servir estáticos directos en GitHub Pages
 ├── DESIGN.md                        # Guía maestra: color, tipografía, geometría, movimiento, iconografía y Do's/Don'ts
 ├── tokens/
 │   ├── tokens.json                  # Tokens canónicos multiplataforma
@@ -22,8 +26,12 @@ design-system/
 └── assets/
     ├── svg/
     │   ├── jp-eje-compartido.svg    # Isotipo oficial JAPT. (01 // JP Eje Compartido)
-    │   └── moebius-angular.svg      # Isotipo de producto (Moebius Mind by JAPT.DEV)
-    ├── android/                     # Adaptive Icons y set base 24×24 dp (2dp butt/miter)
+    │   ├── moebius-angular.svg      # Isotipo de producto (Moebius Mind by JAPT.DEV)
+    │   ├── framedate-viewfinder.svg # Isotipo de producto (FrameDate by JAPT.DEV)
+    │   └── watch/                   # Assets Wear OS de japt-watch (AOD, tick ring y 8 iconos de clima)
+    ├── android/
+    │   ├── icons/                   # Adaptive Icons y set base 24×24 dp (2dp butt/miter)
+    │   └── framedate/               # Vector drawables de FrameDate (foreground, monochrome, mark)
     └── fonts/                       # Space Grotesk Bold & JetBrains Mono Medium (SIL OFL)
 ```
 

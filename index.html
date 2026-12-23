@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JAPT. // Design System — Ingeniería Industrial Suiza Minimalista</title>
+  <meta name="description" content="Sistema visual multiplataforma de Jorge Pulido (japt.dev): tokens de color, tipografía técnica, geometría mecánica, iconografía de japt-watch y FrameDate, y movimiento." />
+  <link rel="icon" type="image/svg+xml" href="./assets/svg/jp-eje-compartido.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tokens/tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-lockup" href="#top" aria-label="JAPT. Design System">
+        <svg class="brand-mark" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="9" stroke-linecap="butt" stroke-linejoin="miter">
+            <path d="M 50 18 L 50 82" />
+            <path d="M 50 82 L 24 82 L 24 64" />
+            <path d="M 50 18 L 76 18 L 76 52 L 50 52" />
+          </g>
+          <polygon class="jp-diamond" points="50,43.58 58.42,52 50,60.42 41.58,52" fill="#DC2626" />
+        </svg>
+        <span class="brand-wordmark">JAPT<span class="crimson">.</span></span>
+        <span class="brand-divider"><span class="crimson">//</span> DESIGN SYSTEM v1.0</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Secciones del sistema">
+        <a class="nav-link" href="#identidad"><span class="crimson">01</span> Identidad</a>
+        <a class="nav-link" href="#color"><span class="crimson">02</span> Color</a>
+        <a class="nav-link" href="#tipografia"><span class="crimson">03</span> Tipo</a>
+        <a class="nav-link" href="#geometria"><span class="crimson">04</span> UI</a>
+        <a class="nav-link" href="#iconografia"><span class="crimson">05</span> Iconos</a>
+        <a class="nav-link" href="#movimiento"><span class="crimson">06</span> Motion</a>
+        <a class="nav-link" href="#heatmap"><span class="crimson">07</span> Heatmap</a>
+        <a class="nav-link" href="#reglas"><span class="crimson">08</span> Don'ts</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="btn btn-secondary btn-mono" type="button" aria-pressed="false">
+          <span class="diamond-bullet" aria-hidden="true"></span>
+          <span id="theme-label">DARK // CARBON</span>
+        </button>
+        <button class="btn btn-ghost btn-mono" type="button" data-doc-viewer="design">DESIGN.md</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <!-- HERO -->
+    <section id="top" class="spec-section">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div>
+            <p class="section-kicker">00 <span class="crimson">//</span> SPEC SHEET — WEB · ANDROID · WEAR OS</p>
+            <h1 class="hero-title">Ingeniería industrial suiza minimalista<span class="crimson">.</span></h1>
+            <p class="hero-lead">
+              Fuente única de verdad del ecosistema <strong>JAPT.</strong> (<code>japt.dev</code>,
+              <strong>Moebius Mind</strong>, <strong>FrameDate</strong> y <strong>japt-watch</strong>).
+              Alto contraste monocromático, retículas modulares de <code>1px</code>/<code>1dp</code>
+              y rojo carmesí quirúrgico (<code>#DC2626</code>) limitado al 5–10%.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#color">Explorar Tokens</a>
+            <button id="copy-css-hero" class="btn btn-secondary btn-mono" type="button">Copiar tokens.css</button>
+            <button class="btn btn-ghost btn-mono" type="button" data-doc-viewer="json">tokens.json</button>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="stage-canvas">
+            <div class="stage-meta-top">
+              <span>01 // JP EJE COMPARTIDO</span>
+              <span id="stage-state-label">STATE: ENTRANCE</span>
+            </div>
+
+            <svg id="hero-iso" class="hero-iso is-replaying" viewBox="0 0 100 100" fill="none" role="img" aria-label="Isotipo oficial JAPT. JP Eje Compartido">
+              <g stroke="currentColor" stroke-width="9" stroke-linecap="butt" stroke-linejoin="miter">
+                <path class="iso-spine" d="M 50 18 L 50 82" />
+                <path class="iso-j" d="M 50 82 L 24 82 L 24 64" />
+                <path class="iso-p" d="M 50 18 L 76 18 L 76 52 L 50 52" />
+              </g>
+              <polygon class="iso-core" points="50,43.58 58.42,52 50,60.42 41.58,52" fill="#DC2626" />
+            </svg>
+
+            <div class="stage-meta-bottom">
+              <span>STROKE 9 · BUTT / MITER</span>
+              <span>CORE #DC2626</span>
+            </div>
+          </div>
+
+          <div class="stage-controls" role="group" aria-label="Estados del isotipo">
+            <button class="btn btn-ghost btn-mono" type="button" data-iso-mode="replay" aria-pressed="true">01 Entrada</button>
+            <button class="btn btn-ghost btn-mono" type="button" data-iso-mode="hover" aria-pressed="false">02 Hover 90°</button>
+            <button class="btn btn-ghost btn-mono" type="button" data-iso-mode="thinking" aria-pressed="false">03 AI Thinking</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="metrics-strip">
+        <div class="metric-cell">
+          <div class="metric-value tnum">5–10<span class="crimson">%</span></div>
+          <div class="metric-label">Rojo carmesí máximo</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-value tnum">1px / 1dp</div>
+          <div class="metric-label">Retícula modular suiza</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-value tnum">0–4px</div>
+          <div class="metric-label">Radios mecánicos</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-value tnum">0<span class="crimson">ms</span></div>
+          <div class="metric-label">Rebote elástico permitido</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 // IDENTIDAD -->
+    <section id="identidad" class="spec-section">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">01 <span class="crimson">//</span> IDENTIDAD &amp; ARQUITECTURA</p>
+          <h2 class="section-title">Principios y firma de ecosistema</h2>
+        </div>
+        <p class="section-desc">
+          Cada producto hereda el chasis monocromático + retícula <code>1px</code> y declara su pertenencia mediante una de dos firmas oficiales.
+        </p>
+      </div>
+
+      <div class="grid-4">
+        <article class="cell">
+          <p class="section-kicker">P01 <span class="crimson">//</span> CONTRASTE</p>
+          <h3 class="cell-title">Monocromático estricto</h3>
+          <p class="cell-text">Carbon Matte <code>#0C0C0E</code> en Web/Android y True AMOLED <code>#000000</code> en Wear OS y AOD.</p>
+        </article>
+        <article class="cell">
+          <p class="section-kicker">P02 <span class="crimson">//</span> ACENTO</p>
+          <h3 class="cell-title">Carmesí quirúrgico</h3>
+          <p class="cell-text"><code>#DC2626</code> solo en el rombo <code>◆</code>, punto <code>JAPT.</code>, prefijos <code>//</code>, grabación y pico máximo.</p>
+        </article>
+        <article class="cell">
+          <p class="section-kicker">P03 <span class="crimson">//</span> CHASIS</p>
+          <h3 class="cell-title">Geometría mecánica</h3>
+          <p class="cell-text">Radios <code>0–4px</code>, divisores <code>1px</code>, trazos <code>butt/miter</code>. Cero píldoras ni liquid glass.</p>
+        </article>
+        <article class="cell">
+          <p class="section-kicker">P04 <span class="crimson">//</span> PRECISIÓN</p>
+          <h3 class="cell-title">Cero rebote</h3>
+          <p class="cell-text">Una sola curva <code>cubic-bezier(0.22, 1, 0.36, 1)</code> y números tabulares <code>tnum</code> obligatorios.</p>
+        </article>
+      </div>
+
+      <div class="grid-2">
+        <div class="cell">
+          <p class="section-kicker">PATRÓN A <span class="crimson">//</span> PREFIJO DE SUITE</p>
+          <h3 class="cell-title">Aplicaciones bajo la marca JAPT.</h3>
+          <p class="cell-text">Para utilidades directas del ecosistema (como watch faces o herramientas internas).</p>
+          <div class="brand-lockup-demo">
+            <span class="suite-badge">JAPT<span class="crimson">.</span> <span class="crimson">//</span> 01 WATCH</span>
+            <span class="font-mono secondary" style="font-size: 11px;">PREFIJO: JAPT. // [APP]</span>
+          </div>
+        </div>
+        <div class="cell">
+          <p class="section-kicker">PATRÓN B <span class="crimson">//</span> PRODUCTO PROPIO + AUTORÍA</p>
+          <h3 class="cell-title">Identidad independiente de la familia</h3>
+          <p class="cell-text">Wordmark en <code>Space Grotesk Bold</code> + autoría discreta en <code>JetBrains Mono</code> con punto carmesí.</p>
+          <div class="brand-lockup-demo">
+            <div class="product-signature">
+              <span class="product-name">MOEBIUS MIND</span>
+              <span class="product-byline">BY JAPT<span class="crimson">.</span>DEV</span>
+            </div>
+            <div class="product-signature" style="margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--border-grid);">
+              <span class="product-name">FRAMEDATE</span>
+              <span class="product-byline">BY JAPT<span class="crimson">.</span>DEV</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout-bar">
+        <span class="diamond-bullet" aria-hidden="true"></span>
+        <span>
+          <strong>Regla Android / Wear OS:</strong> desactivar el tintado dinámico de Material You (<code>system_accent1_*</code>) en apps y widgets.
+          Mantener <code>@pulido.dev</code> únicamente como handle social personal.
+        </span>
+      </div>
+    </section>
+
+    <!-- 02 // COLOR -->
+    <section id="color" class="spec-section">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">02 <span class="crimson">//</span> TOKENS DE COLOR</p>
+          <h2 class="section-title">Paleta monocromática y acento quirúrgico</h2>
+        </div>
+        <p class="section-desc">
+          Haz clic en cualquier muestra para copiar su valor hexadecimal. Alterna <code>DARK // LIGHT</code> en la barra superior para probar el sistema en vivo.
+        </p>
+      </div>
+
+      <div class="color-group-bar">
+        <span>MODO OSCURO <span class="crimson">//</span> PRINCIPAL (WEB, ANDROID &amp; WEAR OS)</span>
+        <span>CLICK PARA COPIAR HEX</span>
+      </div>
+      <div class="swatch-grid" id="dark-swatches"></div>
+
+      <div class="color-group-bar">
+        <span>MODO CLARO <span class="crimson">//</span> DOCS, PDFS &amp; LIGHT MODE</span>
+        <span>[DATA-THEME="LIGHT"]</span>
+      </div>
+      <div class="swatch-grid swatch-grid--light" id="light-swatches"></div>
+
+      <div class="ratio-block">
+        <p class="section-kicker">REGLA DE PROPORCIÓN <span class="crimson">//</span> PRESUPUESTO DE ACENTO</p>
+        <div class="ratio-bar" aria-label="Proporción 92% monocromático y 8% rojo carmesí">
+          <div class="ratio-mono"></div>
+          <div class="ratio-crimson"></div>
+        </div>
+        <div class="ratio-legend">
+          <span>90–95% MONOCROMÁTICO (CANVAS, SURFACES, RETÍCULAS, TEXTO)</span>
+          <span class="crimson">5–10% #DC2626 QUIRÚRGICO</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 // TIPOGRAFÍA -->
+    <section id="tipografia" class="spec-section">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">03 <span class="crimson">//</span> TIPOGRAFÍA &amp; NUMERACIÓN TÉCNICA</p>
+          <h2 class="section-title">Jerarquía de precisión y dígitos tabulares</h2>
+        </div>
+        <p class="section-desc">
+          Tres familias con roles estrictos: geometría suiza para titulares, lectura neutra en cuerpo y monoespaciada técnica para metadatos y contadores.
+        </p>
+      </div>
+
+      <div class="type-row">
+        <div class="type-meta">
+          <span class="section-kicker">HEADINGS &amp; WORDMARK</span>
+          <strong>Space Grotesk</strong>
+          <span class="font-mono secondary" style="font-size: 12px;">Weight 700 · Tight tracking</span>
+        </div>
+        <div class="type-sample">
+          <div class="font-heading" style="font-size: clamp(26px, 3.6vw, 42px); line-height: 1.08;">
+            JAPT<span class="crimson">.</span> MOEBIUS MIND 042
+          </div>
+          <span class="secondary" style="font-size: 13px;">Títulos, wordmarks, botones primarios y contadores hero.</span>
+        </div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-meta">
+          <span class="section-kicker">BODY &amp; READING</span>
+          <strong>Inter / Sans-serif</strong>
+          <span class="font-mono secondary" style="font-size: 12px;">Weight 400 / 500</span>
+        </div>
+        <div class="type-sample">
+          <p style="margin: 0; font-size: 16px; max-width: 64ch;">
+            Rigor arquitectónico, alto contraste monocromático y retículas limpias de 1px.
+            La interfaz desaparece detrás del contenido y los datos técnicos mantienen lectura inmediata.
+          </p>
+        </div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-meta">
+          <span class="section-kicker">TECHNICAL &amp; METADATA</span>
+          <strong>JetBrains Mono</strong>
+          <span class="font-mono secondary" style="font-size: 12px;">Weight 500 · 0.08em · tnum</span>
+        </div>
+        <div class="type-sample">
+          <div class="font-mono" style="font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase;">
+            01 <span class="crimson">//</span> CONSTANCIA &nbsp;·&nbsp; LIVE &nbsp;·&nbsp; BY JAPT<span class="crimson">.</span>DEV
+          </div>
+
+          <div class="tnum-demo">
+            <div class="tnum-box">
+              <div class="font-mono secondary" style="font-size: 10.5px; letter-spacing: 0.08em;">
+                <span class="crimson">✓</span> TABULAR-NUMS (TNUM) — CERO SALTOS
+              </div>
+              <div id="clock-tnum" class="tnum-readout tnum">00:00:00.00</div>
+              <div class="secondary" style="font-size: 12px;">Ancho fijo por dígito en relojes, rachas y temporizadores.</div>
+            </div>
+            <div class="tnum-box">
+              <div class="font-mono secondary" style="font-size: 10.5px; letter-spacing: 0.08em;">
+                ✕ PROPORCIONAL — DESALINEACIÓN HORIZONTAL
+              </div>
+              <div id="clock-prop" class="tnum-readout is-prop">00:00:00.00</div>
+              <div class="secondary" style="font-size: 12px;">El ancho cambia entre <code>1</code> y <code>8</code> provocando vibración.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 // GEOMETRÍA & COMPONENTES -->
+    <section id="geometria" class="spec-section">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">04 <span class="crimson">//</span> GEOMETRÍA &amp; REGLAS DE INTERFAZ</p>
+          <h2 class="section-title">Radios mecánicos y controles monocromáticos</h2>
+        </div>
+        <p class="section-desc">
+          Los botones primarios son siempre monocromáticos. El rojo carmesí se reserva exclusivamente para detener grabación, alertas o acciones destructivas.
+        </p>
+      </div>
+
+      <div class="radius-grid">
+        <div class="radius-card">
+          <div class="radius-preview" style="border-radius: 0px;">0px</div>
+          <div>
+            <div class="font-mono" style="font-size: 12px;">RETÍCULAS &amp; LAYOUT</div>
+            <div class="secondary" style="font-size: 12.5px;">Celdas, tablas y divisores <code>1px</code>.</div>
+          </div>
+        </div>
+        <div class="radius-card">
+          <div class="radius-preview" style="border-radius: 2px;">2px / 2dp</div>
+          <div>
+            <div class="font-mono" style="font-size: 12px;">BADGES &amp; HEATMAP</div>
+            <div class="secondary" style="font-size: 12.5px;">Celdas de actividad y etiquetas técnicas.</div>
+          </div>
+        </div>
+        <div class="radius-card">
+          <div class="radius-preview" style="border-radius: 4px;">4px / 4dp</div>
+          <div>
+            <div class="font-mono" style="font-size: 12px;">CONTROLES &amp; WIDGETS</div>
+            <div class="secondary" style="font-size: 12.5px;">Máximo permitido en botones, inputs y tarjetas.</div>
+          </div>
+        </div>
+        <div class="radius-card">
+          <div class="radius-preview radius-preview--bad">9999px</div>
+          <div>
+            <div class="font-mono crimson" style="font-size: 12px;">PROHIBIDO</div>
+            <div class="secondary" style="font-size: 12.5px;">Cero botones píldora ni squircles orgánicos.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="component-lab">
+        <div class="lab-pane">
+          <div>
+            <div class="lab-group-label">BOTONES &amp; ESTADO DE GRABACIÓN</div>
+            <div class="btn-row">
+              <button class="btn btn-primary" type="button">Acción Primaria</button>
+              <button class="btn btn-secondary" type="button">Secundaria 1px</button>
+              <button id="rec-toggle" class="btn btn-crimson btn-mono" type="button" aria-pressed="true">
+                <span class="rec-dot" aria-hidden="true"></span>
+                <span id="rec-label">DETENER GRABACIÓN</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="lab-group-label">INPUT MECÁNICO (4PX · SURFACE 2)</div>
+            <label for="demo-input" class="skip-link">Nota rápida</label>
+            <input id="demo-input" class="field-input" type="text" value="01 // Captura rápida en Carbon Matte" />
+          </div>
+
+          <div>
+            <div class="lab-group-label">PESTAÑAS CON INDICADOR CARMESÍ</div>
+            <div class="demo-tabs" role="tablist" aria-label="Vistas de aplicación">
+              <button class="demo-tab" role="tab" type="button" aria-selected="true" data-tab-panel="Resumen diario de capturas y racha activa en modo tabular.">01 Today</button>
+              <button class="demo-tab" role="tab" type="button" aria-selected="false" data-tab-panel="Captura de voz inmediata con estado REC carmesí y cero rebote.">02 Capture</button>
+              <button class="demo-tab" role="tab" type="button" aria-selected="false" data-tab-panel="Telemetría semanal sintetizada por IA con rombo en pulso contenido.">03 Digest</button>
+            </div>
+            <p id="tab-output" class="secondary" style="margin: 12px 0 0; font-size: 13.5px;">
+              Resumen diario de capturas y racha activa en modo tabular.
+            </p>
+          </div>
+        </div>
+
+        <div class="lab-pane">
+          <div class="lab-group-label">WIDGET ANDROID / WEAR OS (4DP · 1DP BORDER)</div>
+
+          <div class="widget-preview">
+            <div class="widget-top">
+              <span>01 <span class="crimson">//</span> CONSTANCIA</span>
+              <span style="display: inline-flex; align-items: center; gap: 6px;">
+                <span class="diamond-bullet" aria-hidden="true"></span> ACTIVE
+              </span>
+            </div>
+            <div class="widget-kpi">
+              <span class="widget-kpi-num tnum">28</span>
+              <span class="font-mono secondary" style="font-size: 11px;">DÍAS CONSECUTIVOS</span>
+            </div>
+            <div class="btn-row" style="justify-content: space-between;">
+              <span class="font-mono muted" style="font-size: 10.5px;">MOEBIUS MIND · BY JAPT<span class="crimson">.</span>DEV</span>
+              <span class="font-mono" style="font-size: 10.5px;">SYNC 08:42</span>
+            </div>
+          </div>
+
+          <div class="widget-preview widget-preview--amoled">
+            <div class="widget-top">
+              <span>JAPT<span class="crimson">.</span> // WATCH AMOLED</span>
+              <span>#000000</span>
+            </div>
+            <div class="widget-kpi" style="justify-content: space-between; align-items: center;">
+              <span class="widget-kpi-num tnum">21<span class="crimson">:</span>24</span>
+              <span class="font-mono" style="font-size: 12px; color: #A1A1AA;">22°C · CLEAR</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 // ICONOGRAFÍA Y ECOSISTEMA -->
+    <section id="iconografia" class="spec-section">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">05 <span class="crimson">//</span> ISOTIPOS &amp; ICONOGRAFÍA MULTIPLATAFORMA</p>
+          <h2 class="section-title">Familia JAPT., japt-watch y FrameDate</h2>
+        </div>
+        <div class="btn-row">
+          <button id="blueprint-toggle" class="btn btn-secondary btn-mono" type="button" aria-pressed="false">
+            Modo Blueprint
+          </button>
+          <button id="amoled-weather-toggle" class="btn btn-secondary btn-mono" type="button" aria-pressed="true">
+            Clima: True AMOLED
+          </button>
+        </div>
+      </div>
+
+      <!-- Familia de Isotipos -->
+      <div class="color-group-bar">
+        <span>FAMILIA DE ISOTIPOS <span class="crimson">//</span> TRAZO BUTT/MITER + ROMBO #DC2626</span>
+        <span>4 PRODUCTOS DEL ECOSISTEMA</span>
+      </div>
+
+      <div id="isotipo-grid" class="isotipo-grid">
+        <article class="isotipo-card">
+          <div class="isotipo-stage">
+            <svg class="isotipo-svg" viewBox="0 0 100 100" fill="none" role="img" aria-label="Isotipo JAPT. JP Eje Compartido">
+              <g stroke="currentColor" stroke-width="9" stroke-linecap="butt" stroke-linejoin="miter">
+                <path d="M 50 18 L 50 82" />
+                <path d="M 50 82 L 24 82 L 24 64" />
+                <path d="M 50 18 L 76 18 L 76 52 L 50 52" />
+              </g>
+              <polygon points="50,43.58 58.42,52 50,60.42 41.58,52" fill="#DC2626" />
+            </svg>
+          </div>
+          <div class="isotipo-info">
+            <span class="section-kicker" style="margin: 0;">01 <span class="crimson">//</span> CORE BRAND</span>
+            <strong class="font-heading">JP Eje Compartido</strong>
+            <span class="secondary" style="font-size: 12.5px;"><code>stroke-width="9"</code> · Isotipo oficial <code>JAPT.</code></span>
+          </div>
+        </article>
+
+        <article class="isotipo-card">
+          <div class="isotipo-stage">
+            <svg class="isotipo-svg" viewBox="0 0 100 100" fill="none" role="img" aria-label="Isotipo Moebius Mind Angular">
+              <path d="M 50 50 L 28 28 L 12 28 L 12 72 L 28 72 L 50 50 L 72 28 L 88 28 L 88 72 L 72 72 Z"
+                stroke="currentColor" stroke-width="9" stroke-linecap="butt" stroke-linejoin="miter" />
+              <polygon points="50,38.5 61.5,50 50,61.5 38.5,50" fill="#DC2626" />
+            </svg>
+          </div>
+          <div class="isotipo-info">
+            <span class="section-kicker" style="margin: 0;">02 <span class="crimson">//</span> MOEBIUS MIND</span>
+            <strong class="font-heading">Moebius Angular</strong>
+            <span class="secondary" style="font-size: 12.5px;">Diagonales a 45° · <code>BY JAPT.DEV</code></span>
+          </div>
+        </article>
+
+        <article class="isotipo-card">
+          <div class="isotipo-stage">
+            <svg class="isotipo-svg" viewBox="0 0 100 100" fill="none" role="img" aria-label="Isotipo FrameDate Viewfinder">
+              <g stroke="currentColor" stroke-width="8" stroke-linecap="butt" stroke-linejoin="miter">
+                <path d="M 18 37 L 18 18 L 37 18" />
+                <path d="M 63 18 L 82 18 L 82 37" />
+                <path d="M 82 63 L 82 82 L 63 82" />
+                <path d="M 37 82 L 18 82 L 18 63" />
+                <path d="M 50 27 L 50 50 L 70 50" />
+              </g>
+              <polygon points="50,41.58 58.42,50 50,58.42 41.58,50" fill="#DC2626" />
+            </svg>
+          </div>
+          <div class="isotipo-info">
+            <span class="section-kicker" style="margin: 0;">03 <span class="crimson">//</span> FRAMEDATE</span>
+            <strong class="font-heading">Viewfinder + Cronómetro</strong>
+            <span class="secondary" style="font-size: 12.5px;">Visor 4 esquinas + eje 12h/3h · Android</span>
+          </div>
+        </article>
+
+        <article class="isotipo-card">
+          <div class="isotipo-stage isotipo-stage--amoled">
+            <svg class="isotipo-svg" viewBox="0 0 100 100" fill="none" role="img" aria-label="Isotipo japt-watch AOD">
+              <rect x="4" y="4" width="92" height="92" rx="20" fill="#000000" stroke="#27272A" stroke-width="2" />
+              <g stroke="#52525B" stroke-width="6" stroke-linecap="butt" stroke-linejoin="miter">
+                <path d="M 50 18 L 50 82" />
+                <path d="M 50 82 L 24 82 L 24 64" />
+                <path d="M 50 18 L 76 18 L 76 52 L 50 52" />
+              </g>
+              <polygon points="50,44.5 57.5,52 50,59.5 42.5,52" fill="#991B1B" />
+            </svg>
+          </div>
+          <div class="isotipo-info">
+            <span class="section-kicker" style="margin: 0;">04 <span class="crimson">//</span> JAPT WATCH (AOD)</span>
+            <strong class="font-heading">JP Low-Power AOD</strong>
+            <span class="secondary" style="font-size: 12.5px;">Trazo 6px <code>#52525B</code> + rombo <code>#991B1B</code> sobre <code>#000</code></span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Iconos internos UI Android -->
+      <div class="color-group-bar">
+        <span>ICONOGRAFÍA UI ANDROID <span class="crimson">//</span> 24×24 DP · TRAZO 2DP BUTT / MITER</span>
+        <span>ASSETS/ANDROID/ICONS/</span>
+      </div>
+      <div class="icon-grid" id="ui-icons-grid"></div>
+
+      <!-- Iconos de clima japt-watch -->
+      <div class="color-group-bar">
+        <span>JAPT-WATCH WEAR OS <span class="crimson">//</span> SET DE CLIMA GEOMÉTRICO (8 ICONOS)</span>
+        <span>ASSETS/SVG/WATCH/WEATHER/</span>
+      </div>
+      <div class="icon-grid icon-grid--weather is-amoled-preview" id="watch-weather-grid"></div>
+    </section>
+
+    <!-- 06 // MOVIMIENTO & ESTADOS DE IA -->
+    <section id="movimiento" class="spec-section">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">06 <span class="crimson">//</span> MOVIMIENTO &amp; ESTADOS DE IA</p>
+          <h2 class="section-title">Curva mecánica única y firma temporal</h2>
+        </div>
+        <button id="motion-trigger" class="btn btn-primary btn-mono" type="button">
+          Disparar comparación
+        </button>
+      </div>
+
+      <div class="motion-grid">
+        <div class="cell">
+          <p class="section-kicker">CURVA OFICIAL <span class="crimson">//</span> PERMITIDA</p>
+          <h3 class="cell-title"><code>cubic-bezier(0.22, 1, 0.36, 1)</code></h3>
+          <div id="track-japt" class="motion-track">
+            <div class="motion-block motion-block--japt"></div>
+          </div>
+          <p class="cell-text">Aceleración inmediata y frenado seco de precisión. Cero rebote al aterrizar.</p>
+        </div>
+
+        <div class="cell">
+          <p class="section-kicker">PROHIBIDO <span class="crimson">//</span> SPRING / BOUNCE</p>
+          <h3 class="cell-title"><code>OvershootInterpolator / spring</code></h3>
+          <div id="track-bounce" class="motion-track">
+            <div class="motion-block motion-block--bounce"></div>
+          </div>
+          <p class="cell-text">El sobreimpulso elástico rompe el rigor industrial y distrae en lectura técnica.</p>
+        </div>
+      </div>
+
+      <div class="cell" style="border-right: none; border-bottom: none;">
+        <p class="section-kicker">SECUENCIA DE ENTRADA <span class="crimson">//</span> 1650MS TOTAL</p>
+        <div class="timeline-bars">
+          <div class="tl-row">
+            <span>01 // SPINE</span>
+            <div class="tl-rail"><div class="tl-fill" style="left: 0%; width: 33.3%;"></div></div>
+            <span class="tnum secondary">0–550ms</span>
+          </div>
+          <div class="tl-row">
+            <span>02 // J + P</span>
+            <div class="tl-rail"><div class="tl-fill" style="left: 31.5%; width: 35.1%;"></div></div>
+            <span class="tnum secondary">520–1100ms</span>
+          </div>
+          <div class="tl-row">
+            <span>03 // AI CORE</span>
+            <div class="tl-rail"><div class="tl-fill tl-fill--crimson" style="left: 66.6%; width: 33.4%;"></div></div>
+            <span class="tnum crimson">1100–1650ms</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 // HEATMAP -->
+    <section id="heatmap" class="spec-section">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">07 <span class="crimson">//</span> ESCALA DE HEATMAP (5 NIVELES)</p>
+          <h2 class="section-title">Constancia monocromática con pico carmesí</h2>
+        </div>
+        <p class="section-desc">
+          Haz clic en cualquier celda para ciclar su nivel (<code>0 → 4</code>). Solo el pico máximo (nivel <code>4</code>) activa <code>#DC2626</code>.
+        </p>
+      </div>
+
+      <div class="heatmap-wrap">
+        <div class="heatmap-toolbar">
+          <div class="heatmap-legend">
+            <span class="legend-item"><span class="hm-swatch" style="background: var(--heatmap-0);"></span> 0 Sin actividad</span>
+            <span class="legend-item"><span class="hm-swatch" style="background: var(--heatmap-1);"></span> 1 Base</span>
+            <span class="legend-item"><span class="hm-swatch" style="background: var(--heatmap-2);"></span> 2 Media</span>
+            <span class="legend-item"><span class="hm-swatch" style="background: var(--heatmap-3);"></span> 3 Alta</span>
+            <span class="legend-item"><span class="hm-swatch" style="background: var(--heatmap-4); border-color: transparent;"></span> <strong class="crimson">4 Pico máx</strong></span>
+          </div>
+          <button id="heatmap-reset" class="btn btn-secondary btn-mono" type="button">Regenerar patrón</button>
+        </div>
+
+        <div id="heatmap-board" class="heatmap-board" role="grid" aria-label="Matriz interactiva de constancia"></div>
+        <div id="heatmap-status" class="heatmap-status tnum">SELECCIONA UNA CELDA PARA INSPECCIONAR O EDITAR SU NIVEL.</div>
+      </div>
+    </section>
+
+    <!-- 08 // PROHIBICIONES & TOKENS -->
+    <section id="reglas" class="spec-section">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">08 <span class="crimson">//</span> PROHIBICIONES &amp; INTEGRACIÓN</p>
+          <h2 class="section-title">Do's, Don'ts y consumo para agentes de IA</h2>
+        </div>
+        <p class="section-desc">
+          Referencia <code>DESIGN.md</code> y <code>tokens/tokens.json</code> desde <code>AGENTS.md</code>, <code>CLAUDE.md</code> o <code>GEMINI.md</code>.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="cell">
+          <span class="dodont-tag dodont-tag--do">SÍ // JAPT. STANDARD</span>
+          <ul class="rule-list">
+            <li>Superficies planas separadas por retículas <code>1px</code> / <code>1dp solid</code>.</li>
+            <li>Botones primarios monocromáticos (<code>#F4F4F5</code> en dark, <code>#0C0C0E</code> en light).</li>
+            <li>Rombo geométrico <code>◆</code> en <code>#DC2626</code> como firma de marca e IA.</li>
+            <li>Iconografía <code>24×24</code> de trazo <code>2dp</code> con terminaciones <code>butt</code> y uniones <code>miter</code>.</li>
+            <li>Números tabulares <code>tnum</code> en relojes, métricas, rachas y tablas.</li>
+          </ul>
+        </div>
+        <div class="cell">
+          <span class="dodont-tag dodont-tag--dont">NO // PROHIBICIONES</span>
+          <ul class="rule-list">
+            <li>Cero brillos neón (glows), blobs de color, gradientes llamativos, biseles 3D o liquid glass.</li>
+            <li>Nunca saturar pantallas con fondos rojos ni usar <code>#DC2626</code> en botones primarios normales.</li>
+            <li>No usar clichés de código (<code>&lt; /&gt;</code>) ni estrellas genéricas de IA (<code>✦</code>).</li>
+            <li>Cero emojis ni iconos redondeados en barras, botones o widgets.</li>
+            <li>Cero botones píldora (<code>9999px</code>) y cero animaciones con rebote elástico.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="code-panel">
+        <div class="code-toolbar">
+          <div class="btn-row">
+            <button class="btn btn-ghost btn-mono" type="button" data-code-tab="css" aria-pressed="true">tokens.css</button>
+            <button class="btn btn-ghost btn-mono" type="button" data-code-tab="json" aria-pressed="false">tokens.json</button>
+            <button class="btn btn-ghost btn-mono" type="button" data-code-tab="design" aria-pressed="false">DESIGN.md</button>
+          </div>
+          <div class="btn-row">
+            <button id="download-code-btn" class="btn btn-secondary btn-mono" type="button">Descargar</button>
+            <button id="copy-code-btn" class="btn btn-primary btn-mono" type="button">Copiar archivo</button>
+          </div>
+        </div>
+        <pre class="code-pre"><code id="code-display"></code></pre>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div>
+        <strong>JAPT<span class="crimson">.</span></strong> // DESIGN SYSTEM v1.0.0 — BY JAPT<span class="crimson">.</span>DEV (<a href="https://github.com/japt-dev/design-system" target="_blank" rel="noopener noreferrer" style="color: inherit;">@pulido.dev</a>)
+      </div>
+      <div class="footer-links">
+        <button type="button" class="footer-link-btn" data-doc-viewer="design">DESIGN.md</button>
+        <button type="button" class="footer-link-btn" data-doc-viewer="css">tokens.css</button>
+        <button type="button" class="footer-link-btn" data-doc-viewer="json">tokens.json</button>
+        <a href="https://github.com/japt-dev/design-system" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </footer>
+  </main>
+
+  <dialog id="doc-dialog" class="doc-dialog" aria-labelledby="doc-dialog-title">
+    <div class="doc-dialog-header">
+      <div>
+        <span class="section-kicker" style="margin: 0;">SPEC FILE <span class="crimson">//</span> SINGLE SOURCE OF TRUTH</span>
+        <h3 id="doc-dialog-title" class="font-heading" style="margin: 4px 0 0; font-size: 18px;">tokens.json</h3>
+      </div>
+      <div class="btn-row">
+        <button id="doc-dialog-download" class="btn btn-secondary btn-mono" type="button">Descargar</button>
+        <button id="doc-dialog-copy" class="btn btn-primary btn-mono" type="button">Copiar</button>
+        <button id="doc-dialog-close" class="btn btn-ghost btn-mono" type="button" aria-label="Cerrar visor">ESC ✕</button>
+      </div>
+    </div>
+    <pre class="doc-dialog-pre"><code id="doc-dialog-code"></code></pre>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>

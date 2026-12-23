@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none">
+  <g stroke="#A1A1AA" stroke-width="1.8" stroke-linecap="butt">
+    <polyline points="11,9 11,6 17,6 17,11" />
+    <line x1="14" y1="2" x2="14" y2="4" />
+    <line x1="20" y1="8.5" x2="22" y2="8.5" />
+    <line x1="18.8" y1="3.8" x2="20.2" y2="2.4" />
+  </g>
+  <polygon points="14,7.4 15.3,8.7 14,10 12.7,8.7" fill="#DC2626" />
+  <path d="M 3 19 L 3 13 L 7 13 L 9 10 L 16 10 L 18 13 L 21 13 L 21 19 Z" stroke="#F4F4F5" stroke-width="2" stroke-linejoin="miter" fill="#0C0C0E" />
+</svg>
